@@ -1,20 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, formatDate, inr } from "@/lib/api";
-import { BackLink, EmptyState, ErrorNote, FilterPills, FormCard, LoadingBlock, PageTitle, Pagination, Panel, SearchField, StatusPill, fieldClass, tableHead, tdClass, thClass, usePagedList } from "@/admin/ui";
+import { useToast } from "@/admin/feedback";
+import { BackLink, EditLink, EmptyState, ErrorNote, FilterPills, FormCard, LoadingBlock, Pager, Panel, SearchField, StatusPill, fieldClass, tableHead, tdClass, thClass, usePagedList } from "@/admin/ui";
 
 export function DonationsAdmin() {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
   const [type, setType] = useState("all");
   const { data, loading, error, pager } = usePagedList("/api/admin/donations", { q: query.trim(), status, type });
-  const visible = data?.donations ?? [];
+  const donations = data?.donations ?? [];
+
   const total = data?.raised ?? 0;
 
   return (
     <div>
-      <PageTitle eyebrow="Giving" title="Donations" description="Donor details, amounts, payment status, and transaction IDs." />
-      <div className="mt-5 flex flex-col gap-3">
+      <div className="flex flex-col gap-3">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <SearchField value={query} onChange={setQuery} placeholder="Search donor, email, transaction" />
           <p className="text-sm text-[#667085]">Verified total for this filter: <span className="font-medium text-[#142017]">{inr(total)}</span></p>
@@ -28,7 +29,7 @@ export function DonationsAdmin() {
       {loading ? <LoadingBlock /> : (
         <Panel>
           <div className="overflow-x-auto">
-            <table className="min-w-[820px] w-full text-sm">
+            <table className="admin-table min-w-[820px] w-full text-sm">
               <thead className={tableHead}>
                 <tr>
                   <th className={thClass}>Donor</th>
@@ -36,26 +37,27 @@ export function DonationsAdmin() {
                   <th className={thClass}>Status</th>
                   <th className={thClass}>Transaction</th>
                   <th className={thClass}>Date</th>
+                  <th className={thClass}>Actions</th>
                 </tr>
               </thead>
               <tbody>
-                {visible.map((item) => (
+                {donations.map((item) => (
                   <tr key={item.id} className="border-t border-black/5 transition hover:bg-[#fbfaf6]">
-                    <td className={tdClass}>
+                    <td className={tdClass} data-label="Donor">
                       <Link to={`/admin/donations/${item.id}`} className="font-medium text-[#142017]">{item.donorName}</Link>
                       <p className="text-xs capitalize text-[#8a8478]">{item.type} · {item.method}{item.cause ? ` · ${item.cause.title}` : ""}</p>
                     </td>
-                    <td className={tdClass}>{inr(item.amount)}</td>
-                    <td className={tdClass}><StatusPill value={item.status} /></td>
-                    <td className={tdClass}>{item.transactionId || item.orderReference || "—"}</td>
-                    <td className={tdClass}>{formatDate(item.createdAt)}</td>
+                    <td className={tdClass} data-label="Amount">{inr(item.amount)}</td>
+                    <td className={tdClass} data-label="Status"><StatusPill value={item.status} /></td>
+                    <td className={tdClass} data-label="Transaction">{item.transactionId || item.orderReference || "—"}</td>
+                    <td className={tdClass} data-label="Date">{formatDate(item.createdAt)}</td>
+                    <td className={`${tdClass} whitespace-nowrap`} data-label="Actions"><EditLink href={`/admin/donations/${item.id}`} /></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          {visible.length === 0 ? <EmptyState title="No donations match">Gifts from the donate pages will appear here.</EmptyState> : null}
-          <Pagination {...pager} />
+          {donations.length === 0 ? <EmptyState title="No donations match">Gifts from the donate pages will appear here.</EmptyState> : <Pager {...pager} />}
         </Panel>
       )}
     </div>
@@ -64,6 +66,7 @@ export function DonationsAdmin() {
 
 export function DonationDetail() {
   const { id } = useParams();
+  const toast = useToast();
   const [donation, setDonation] = useState(null);
   const [history, setHistory] = useState([]);
   const [error, setError] = useState("");
@@ -83,8 +86,10 @@ export function DonationDetail() {
     try {
       const data = await api(`/api/admin/donations/${id}`, { method: "PATCH", body: JSON.stringify({ status }) });
       setDonation((current) => ({ ...current, ...data.donation }));
+      toast.success(status === "refunded" ? "Gift refunded successfully!" : "Donation updated successfully!");
     } catch (err) {
       setNotice(err.message);
+      toast.error(err.message);
     }
   }
 
@@ -94,15 +99,16 @@ export function DonationDetail() {
   return (
     <div className="mx-auto max-w-3xl">
       <BackLink href="/admin/donations">All donations</BackLink>
-      <PageTitle title={inr(donation.amount)} description={`${donation.donorName} · ${donation.type}`} />
       <FormCard>
+        <p className="font-[family-name:var(--font-poppins)] text-2xl text-[#142017]">{inr(donation.amount)}</p>
+        <p className="text-sm text-[#667085]">{donation.donorName} · {donation.type}</p>
         <div className="grid gap-3 text-sm sm:grid-cols-2">
           <p><span className="text-[#8a8478]">Email</span><br />{donation.email || "—"}</p>
           <p><span className="text-[#8a8478]">Phone</span><br />{donation.phone || "—"}</p>
           <p><span className="text-[#8a8478]">Method</span><br />{donation.method}</p>
           <p><span className="text-[#8a8478]">Transaction</span><br />{donation.transactionId || donation.orderReference || "—"}</p>
           <p><span className="text-[#8a8478]">Date</span><br />{formatDate(donation.paidAt || donation.createdAt)}</p>
-          <p><span className="text-[#8a8478]">Cause</span><br />{donation.cause?.title || "General fund"}</p>
+          <p><span className="text-[#8a8478]">Cause</span><br />{donation.cause?.title || "General Fund"}</p>
         </div>
         <label className="block text-sm font-medium">
           Payment status

@@ -36,10 +36,12 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
-
 # local database and uploads
 /data
-/public/uploads
+/prisma/dev.db
+/prisma/dev.db-journal
+/public/uploads/*
+!/public/uploads/.gitkeep
 
 # vercel
 .vercel
@@ -47,8 +49,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# local data and docs
-/data
-/Navalam-Backend-Requirements.pdf
-.claude/

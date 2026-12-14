@@ -1,19 +1,20 @@
-import Image from "@/components/next/Image";
-import Link from "@/components/next/Link";
+import Image from "@/components/ui/Image";
+import Link from "@/components/ui/Link";
 import { NewsletterSection } from "@/components/sections/NewsletterSection";
+import { useLightbox } from "@/components/ui/Lightbox";
 
-function DonateButton({ className = "" }) {
+function DonateButton({ className = "", href, label }) {
   return (
     <Link
-      href="/about/donate"
-      className={`inline-flex h-[50px] w-[170px] items-center justify-center rounded-full gradient-orange font-[family-name:var(--font-lato)] text-[15px] text-white shadow-[0px_6px_17px_0px_rgba(120,80,20,0)] transition-opacity hover:opacity-90 ${className}`}
+      href={href}
+      className={`gradient-orange inline-flex h-11 w-full max-w-fit items-center justify-center rounded-full px-6 font-[family-name:var(--font-lato)] text-sm text-white sm:h-11 sm:px-8 sm:text-base cursor-pointer ${className}`}
     >
-      Donate Now
+      {label}
     </Link>
   );
 }
 
-function CircleGrid({ images }) {
+function CircleGrid({ images, onOpen }) {
   const shapes = [
     "rounded-tl-[999px] rounded-tr-[999px] rounded-bl-[999px]",
     "rounded-tl-[999px] rounded-tr-[999px] rounded-br-[999px]",
@@ -24,18 +25,21 @@ function CircleGrid({ images }) {
   return (
     <div className="mx-auto grid w-full max-w-[390px] grid-cols-2 gap-[10px]">
       {images.map((image, index) => (
-        <div
+        <button
+          type="button"
           key={image.src}
-          className={`relative aspect-square overflow-hidden ${shapes[index]}`}
+          onClick={() => onOpen(index)}
+          aria-label={`View larger: ${image.alt}`}
+          className={`group relative aspect-square cursor-zoom-in overflow-hidden focus-visible:outline focus-visible:outline-4 focus-visible:outline-green ${shapes[index]}`}
         >
           <Image
             src={image.src}
             alt={image.alt}
             fill
-            className="object-cover"
+            className="object-cover transition duration-300 group-hover:scale-105"
             sizes="(max-width: 768px) 45vw, 190px"
           />
-        </div>
+        </button>
       ))}
     </div>
   );
@@ -58,7 +62,12 @@ export function InitiativeDetailPage({
   ctaTitle,
   ctaBody,
   images,
+  whyTitle = "Why This",
+  whyHighlight = "Initiative Matters",
+  buttonLabel = "Ways to Support",
+  buttonHref = "/donate",
 }) {
+  const [openImage, lightbox] = useLightbox(images);
   return (
     <main className="overflow-x-hidden bg-[#fafafa]">
       <div
@@ -77,10 +86,10 @@ export function InitiativeDetailPage({
               {heroSubtitle}
             </p>
             <Link
-              href="/about/donate"
+              href={buttonHref}
               className="gradient-orange mt-5 inline-flex h-11 items-center justify-center rounded-full px-6 font-[family-name:var(--font-lato)] text-sm text-white sm:px-8 sm:text-base"
             >
-              Donate Now
+              {buttonLabel}
             </Link>
           </div>
         </section>
@@ -89,20 +98,20 @@ export function InitiativeDetailPage({
       <section className="py-16 lg:py-[84px]">
         <div className="mx-auto max-w-[1400px] px-[27px] lg:px-[46px]">
           <div className="grid items-center gap-10 lg:grid-cols-[390px_minmax(0,1fr)] lg:gap-x-[65px]">
-            <CircleGrid images={images} />
+            <CircleGrid images={images} onOpen={openImage} />
             <div>
               <h2 className="font-[family-name:var(--font-poppins)] text-[26px] font-light leading-[1.25] text-[#232222] lg:text-[35px] lg:leading-[45px]">
                 {introBefore}{" "}
                 <span className="font-normal text-green">{introHighlight}</span>{" "}
                 {introAfter}
               </h2>
-              <p className="mt-5 font-[family-name:var(--font-poppins)] text-[15px] font-light leading-[1.55] text-[#3d3d3d] lg:text-justify">
+              <p className="mt-5 font-[family-name:var(--font-poppins)] text-[16px] font-light leading-[1.6] text-[#3d3d3d] lg:text-justify">
                 {introBody}
               </p>
               <h3 className="mt-7 font-[family-name:var(--font-poppins)] text-[25px] font-light leading-[1.3] text-[#514c4c]">
-                Why This <span className="text-green">Initiative Matters</span>
+                {whyTitle} <span className="text-green">{whyHighlight}</span>
               </h3>
-              <p className="mt-4 font-[family-name:var(--font-poppins)] text-[15px] font-light leading-[1.55] text-[#3d3d3d] lg:text-justify">
+              <p className="mt-4 font-[family-name:var(--font-poppins)] text-[16px] font-light leading-[1.6] text-[#3d3d3d] lg:text-justify">
                 {whyBody}
               </p>
             </div>
@@ -110,7 +119,7 @@ export function InitiativeDetailPage({
         </div>
       </section>
 
-      <section className="py-16 lg:py-[84px]">
+      <section className="pt-0 pb-16 lg:pb-20">
         <div className="mx-auto max-w-[1400px] px-[27px] lg:px-[46px]">
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_390px] lg:gap-x-[65px]">
             <div>
@@ -118,17 +127,17 @@ export function InitiativeDetailPage({
                 {processBefore}{" "}
                 <span className="font-normal text-green">{processHighlight}</span>
               </h2>
-              <p className="mt-5 font-[family-name:var(--font-poppins)] text-[15px] font-light leading-[1.55] text-[#3d3d3d] lg:text-justify">
+              <p className="mt-5 font-[family-name:var(--font-poppins)] text-[16px] font-light leading-[1.6] text-[#3d3d3d] lg:text-justify">
                 {processBody}
               </p>
               <h3 className="mt-7 font-[family-name:var(--font-poppins)] text-[25px] font-light leading-[1.3] text-[#514c4c]">
                 Community <span className="text-green">Impact</span>
               </h3>
-              <p className="mt-4 font-[family-name:var(--font-poppins)] text-[15px] font-light leading-[1.55] text-[#3d3d3d] lg:text-justify">
+              <p className="mt-4 font-[family-name:var(--font-poppins)] text-[16px] font-light leading-[1.6] text-[#3d3d3d] lg:text-justify">
                 {impactBody}
               </p>
             </div>
-            <CircleGrid images={images} />
+            <CircleGrid images={images} onOpen={openImage} />
           </div>
         </div>
       </section>
@@ -138,7 +147,7 @@ export function InitiativeDetailPage({
         style={{
           backgroundImage: `
             linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4), transparent),
-            url('/images/food-distribution/cta-banner.png')
+            url('/images/food-distribution/cta-banner.webp')
           `,
         }}
       >
@@ -150,11 +159,12 @@ export function InitiativeDetailPage({
             <p className="mt-4 max-w-[654px] font-[family-name:var(--font-poppins)] text-[15px] font-light leading-[26px] text-white lg:mt-6">
               {ctaBody}
             </p>
-            <DonateButton className="mt-5" />
+            <DonateButton className="mt-5" href={buttonHref} label={buttonLabel} />
           </div>
         </section>
       </div>
 
+      {lightbox}
       <NewsletterSection />
     </main>
   );

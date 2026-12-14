@@ -1,26 +1,27 @@
 import { ProgramDetailPage } from "@/components/sections/programs/ProgramDetailPage";
+import { FaAppleWhole, FaBasketShopping, FaBowlFood, FaChartLine } from "react-icons/fa6";
 
-const care =
-  "Serving Society By Improving Lives Through Kindness, Care,";
 
 export function SupplyingNutritionPage() {
   return (
     <ProgramDetailPage
-      titleLead="Supplying"
-      titleRest="Nutrition"
-      subtitle="Providing nourishing meals and food support so children can grow, learn, and stay well."
+      titleLead="Nutrition"
+      titleRest="Support"
+      subtitle="Providing nutritious meals and food assistance to help children grow, learn, and stay healthy."
       heroImage="/images/programs/nutritional-food.png"
-      detailLead="Supplying"
-      detailRest="Nutrition"
+      detailLead="Nutrition"
+      detailRest="Support"
       detailIntro="Reliable nutrition helps children stay healthy, attend school, and learn with energy."
-      detailBody="Nalvalam Foundation supplies nutritious meals and essential food support to children and families who would otherwise miss regular meals. Distributions are organized with local partners so food reaches people with dignity and consistency, not only in a crisis. Alongside the meals, families receive simple guidance on balanced diets, helping children grow well and stay present in the classroom."
+      detailBody="Navalam Foundation aims to support children and families through nutritious meals, food assistance, and practical nutrition guidance. We hope to work with local partners to help families access balanced food and respond to periods of food insecurity. Our approach will be shaped by community needs and delivered with dignity."
       detailImage="/images/food-distribution/hero.png"
       detailAlt="Nutritious food being prepared for families"
+      ctaHref="/donate/one-time?cause=health-nutrition"
+      objectivesTitle="How We Aim to Support Nutrition"
       objectives={[
-        { title: "Nutritious daily meals", description: care },
-        { title: "Family food support", description: care },
-        { title: "Growth monitoring", description: care },
-        { title: "Nutrition awareness", description: care },
+        { title: "Nutritious Meal Support", description: "We aim to help children access nutritious meals that support healthy growth, learning, and well-being.", icon: <FaBowlFood /> },
+        { title: "Family Food Support", description: "We aim to provide food assistance that helps families maintain more reliable access to nutritious meals.", icon: <FaBasketShopping /> },
+        { title: "Child Nutrition Guidance", description: "With qualified partners, we aim to share age-appropriate nutrition guidance and help families seek professional advice when needed.", icon: <FaChartLine /> },
+        { title: "Nutrition Awareness", description: "We aim to share practical guidance on balanced meals using affordable, locally available foods.", icon: <FaAppleWhole /> },
       ]}
       gallery={[
         { src: "/images/programs/nutritional-food.png", alt: "Nutritious food prepared for children" },

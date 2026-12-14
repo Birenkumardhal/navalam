@@ -1,9 +1,9 @@
 import { TermsOfUsePage } from "@/components/sections/legal/TermsOfUsePage";
 
 export const pageMeta = {
-  title: "Terms of Use | Nalvalam Foundation",
+  title: "Terms of Use | Navalam Foundation",
   description:
-    "Read the Terms of Use for the Nalvalam Foundation website, including permitted use, content, and how to contact us.",
+    "Read the Terms of Use for the Navalam Foundation website, including permitted use, content, and how to contact us.",
 };
 
 export default function TermsOfUseRoutePage() {

@@ -4,20 +4,20 @@ export function CommunitySupportPage() {
   return (
     <InitiativeDetailPage
       heroTitleLead="Community"
-      heroTitleRest="Support Programs"
-      heroSubtitle="Working with local communities so families can build a steadier life."
+      heroTitleRest="Support Programmes"
+      heroSubtitle="We aim to connect families facing difficult circumstances with practical support, local resources, and community-led solutions."
       heroImage="/images/blog/card-3.png"
-      introBefore="Providing"
-      introHighlight="Local Support"
-      introAfter="to Communities"
-      introBody="Nalvalam Foundation works beside neighborhoods rather than around them. Community support programs bring people together for food, learning, health awareness, and practical help that fits local needs. The goal is a community that can keep supporting itself."
-      whyBody="Lasting change starts where people already live. When neighbors plan and take part, support reaches the right families and continues after a single event is over."
-      processBefore="How the"
-      processHighlight="Support Process"
-      processBody="We begin with local conversations, then match volunteers and resources to the need in front of us. Programs may include food drives, school support, health camps, or skill sessions, always shaped with the people who will use them."
-      impactBody="Communities that take part report stronger local networks, more families receiving timely help, and neighbors who now lead parts of the work themselves. That shared effort is the impact we measure."
-      ctaTitle="Support Our Community Programs Team"
-      ctaBody="Help us stand with more neighborhoods. Your support turns local ideas into programs families can rely on."
+      introBefore="Responding When"
+      introHighlight="a Household"
+      introAfter="Needs Support"
+      introBody="Community Support aims to connect families with practical information, local resources, and appropriate referrals when they face a short-term challenge. Depending on available resources and consent, support may include links to food, education, healthcare, or community services. Longer-term needs may be referred to relevant programmes or partner organisations."
+      whyBody="Families can face urgent needs that require timely and respectful support. Our goal is to work with local partners to help people find appropriate assistance while protecting their dignity and privacy."
+      processBefore="How"
+      processHighlight="Support Is Matched"
+      processBody="With consent, local partners may share a household’s needs. We aim to understand what support is appropriate, connect families with available resources or referrals, and follow up where possible. The process should protect dignity, privacy, and fair access."
+      impactBody="Timely, respectful support can help families manage short-term challenges and connect with longer-term services. Our goal is to strengthen local support networks rather than treat one-time assistance as a complete solution."
+      ctaTitle="Support Families Facing Short-Term Needs"
+      ctaBody="Your support can help us develop practical food, education, and community assistance with local partners."
       images={[
         { src: "/images/blog/card-3.png", alt: "A community support gathering" },
         { src: "/images/get-involved/grid-1.png", alt: "Neighbors taking part in a local program" },

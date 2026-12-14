@@ -1,39 +1,43 @@
-import Image from "@/components/next/Image";
-import { AssetImage } from "@/components/ui/AssetImage";
+import Image from "@/components/ui/Image";
 // import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
-import Link from "@/components/next/Link";
+import Link from "@/components/ui/Link";
 
 const trustCards = [
   {
-    image: "/images/trust-1.jpg",
-    title: "NGO registration details",
+    image: "/images/happy.jpg",
+    title: "Every Rupee Makes a Difference",
+    cta: "Make an Impact",
     description:
-      "NGO registration requires documents, identity proofs, address, and trustees.",
+      "We believe every donation should be managed responsibly and used purposefully to help transform lives.",
   },
   {
-    image: "/images/trust-2.jpg",
-    title: "80G / FCRA (if applicable)",
+    image: "/images/honesty.jpg",
+    title: "Honesty in Every Action",
+    cta: "Support Now",
     description:
-      "Complete NGO registration online with PAN, Aadhaar, and documentation.",
+      "We build lasting relationships through open communication, ethical practices, and a genuine commitment to doing good.",
   },
   {
-    image: "/images/trust-1.jpg",
-    title: "Annual reports",
+    image: "/images/Belief.jpg",
+    title: "Impact You Can Trust",
+    cta: "Change Lives",
     description:
-      "Complete NGO registration online with PAN, Aadhaar, and documentation.",
+      "We make every initiative meaningful through measurable progress, genuine care, and positive transformation in the communities we serve.",
   },
   {
-    image: "/images/trust-2.jpg",
-    title: "Financial statement",
+    image: "/images/trust.jpg",
+    title: "Your Trust, Our Responsibility",
+    cta: "Give Hope",
     description:
-      "NGO registration requires documents, identity proofs, address, and trustees.",
+      "We honour every contribution with integrity, compassion, and a commitment to creating meaningful social change.",
   },
   {
-    image: "/images/trust-1.jpg",
-    title: "Partner logos",
+    image: "/images/help.jpg",
+    title: "Giving with Complete Confidence",
+    cta: "Give Today",
     description:
-      "NGO registration requires documents, identity proofs, address, and trustees.",
+      "We inspire confidence through transparent processes, responsible decisions, and a genuine commitment to every cause.",
   },
 ];
 
@@ -41,12 +45,10 @@ export function TrustSection() {
   return (
     <Section>
       <h2 className="section-title">
-        Transparency <span className="font-medium text-green">& Trust</span>
+        Transparency <span className="font-medium text-green">and Trust</span>
       </h2>
       <p className="section-copy mt-4 max-w-2xl">
-        We work together to uplift communities through compassion, action,
-        sustainability, and long-term social impact. Driven by empathy, we
-        support vulnerable communities by inspire hope and dignity.
+        Trust is the foundation of meaningful change. At Navalam Foundation, we believe in honesty, accountability, and responsible stewardship, ensuring that every contribution is used purposefully and every effort contributes to lasting impact.
       </p>
 
       <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -68,12 +70,13 @@ export function TrustSection() {
                 {card.description}
               </p>
               <div className="mt-4">
-                {/* <Button size="sm">Read More..</Button> */}
+                {/* <Button size="sm">Read More</Button> */}
                 <Link
-              href="/about/donate"
+              href="/donate"
+              aria-label={`${card.cta}: donate to Navalam Foundation`}
               className="gradient-orange inline-flex h-11 items-center justify-center rounded-full px-6 font-[family-name:var(--font-lato)] text-sm text-white sm:h-11 sm:px-8 sm:text-base"
             >
-              Read More..
+              {card.cta}
             </Link>
               </div>
             </div>
@@ -84,35 +87,26 @@ export function TrustSection() {
           <div className="relative h-44">
             <Image
               src="/images/trust-2.jpg"
-              alt="NGO Growth"
+              alt="Volunteers working with families in the community"
               fill
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-black/55" />
-            <div className="absolute inset-0 flex flex-col justify-center p-5 text-white">
-              <h3 className="font-[family-name:var(--font-poppins)] text-lg font-medium">
-                NGO Growth Graph
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-white/85">
-                NGO registration requires documents, identity proofs, address,
-                and trustees.
-              </p>
-            </div>
           </div>
           <div className="p-5">
             <h3 className="font-[family-name:var(--font-poppins)] text-lg font-medium text-text-body">
-              Currently Growth
+              Communities Served
             </h3>
-            <p className="mt-2 font-[family-name:var(--font-poppins)] text-4xl font-medium text-green">
-              86%
+            <p className="mt-2 text-sm leading-6 text-text-muted">
+              Supporting children and families through education, healthcare, and community initiatives.
             </p>
-            <AssetImage
-              src="/images/graph.svg"
-              alt="Growth graph"
-              width={280}
-              height={68}
-              className="mt-3 w-full"
-            />
+            <div className="mt-4">
+              <Link
+                href="/programs"
+                className="gradient-orange inline-flex h-11 items-center justify-center rounded-full px-6 font-[family-name:var(--font-lato)] text-sm text-white sm:h-11 sm:px-8 sm:text-base"
+              >
+                Explore Our Causes
+              </Link>
+            </div>
           </div>
         </article>
       </div>

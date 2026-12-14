@@ -3,7 +3,6 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SitePage } from "@/components/layout/SitePage";
 import { Footer } from "@/components/sections/Footer";
-import AdminApp from "@/admin/AdminApp";
 import Home, { pageMeta as homeMeta } from "@/pages/Home";
 import AboutPage, { pageMeta as aboutMeta } from "@/pages/AboutPage";
 import AboutDonationPage, {
@@ -87,7 +86,6 @@ import AboutWomenEmpowermentPage, {
 } from "@/pages/AboutWomenEmpowermentPage";
 import AboutVisionPage, { pageMeta as visionMeta } from "@/pages/AboutVisionPage";
 import BlogRoutePage, { pageMeta as blogMeta } from "@/pages/BlogRoutePage";
-import BlogArticlePage, { pageMeta as articleMeta } from "@/pages/BlogArticlePage";
 import PrivacyPolicyTermsPage, {
   pageMeta as termsMeta,
 } from "@/pages/PrivacyPolicyTermsPage";
@@ -100,53 +98,62 @@ import RefundPolicyRoutePage, {
 import ContactRoutePage, {
   pageMeta as contactMeta,
 } from "@/pages/ContactRoutePage";
+import SiteCreditsRoutePage, {
+  pageMeta as siteCreditsMeta,
+} from "@/pages/SiteCreditsRoutePage";
+import BlogArticlePage, { pageMeta as articleMeta } from "@/pages/BlogArticlePage";
+import CauseDetailPage, { pageMeta as causeMeta } from "@/pages/CauseDetailPage";
+import DonationThankYouPage, { pageMeta as thankYouMeta } from "@/pages/DonationThankYouPage";
+import NotFoundPage, { pageMeta as notFoundMeta } from "@/pages/NotFoundPage";
+import AdminApp from "@/admin/AdminApp";
+import { DemoCheckoutHost } from "@/components/sections/donation/DemoCheckoutModal";
 
 const routes = [
   { path: "/", Component: Home, ...homeMeta },
   { path: "/about", Component: AboutPage, ...aboutMeta },
-  { path: "/about/donate", Component: AboutDonationPage, ...donationMeta },
+  { path: "/donate", Component: AboutDonationPage, ...donationMeta },
   {
-    path: "/about/donate/bank-details",
+    path: "/donate/bank-details",
     Component: AboutBankDetailsPage,
     ...bankDetailsMeta,
   },
   {
-    path: "/about/donate/in-kind-support",
+    path: "/donate/in-kind-support",
     Component: AboutInKindSupportPage,
     ...inKindMeta,
   },
   {
-    path: "/about/donate/monthly-giving",
+    path: "/donate/monthly-giving",
     Component: AboutMonthlyGivingPage,
     ...monthlyGivingMeta,
   },
   {
-    path: "/about/donate/one-time",
+    path: "/donate/one-time",
     Component: AboutOneTimeDonationPage,
     ...oneTimeMeta,
   },
   {
-    path: "/about/get-involved",
+    path: "/get-involved",
     Component: AboutGetInvolvedPage,
     ...getInvolvedMeta,
   },
   {
-    path: "/about/get-involved/volunteer",
+    path: "/get-involved/volunteer",
     Component: AboutVolunteerPage,
     ...volunteerMeta,
   },
   {
-    path: "/about/get-involved/partner-with-us",
+    path: "/get-involved/partner-with-us",
     Component: AboutPartnerWithUsPage,
     ...partnerMeta,
   },
   {
-    path: "/about/get-involved/csr",
+    path: "/get-involved/csr",
     Component: AboutCsrPage,
     ...csrMeta,
   },
   {
-    path: "/about/get-involved/become-a-trustee",
+    path: "/get-involved/become-a-trustee",
     Component: AboutBecomeTrusteePage,
     ...trusteeMeta,
   },
@@ -166,70 +173,72 @@ const routes = [
     ...leadershipMeta,
   },
   { path: "/about/mission", Component: AboutMissionPage, ...missionMeta },
-  { path: "/about/programs", Component: AboutProgramsPage, ...programsMeta },
+  { path: "/programs", Component: AboutProgramsPage, ...programsMeta },
   {
-    path: "/about/programs/education-support",
+    path: "/programs/education-support",
     Component: AboutEducationSupportPage,
     ...educationMeta,
   },
   {
-    path: "/about/programs/health-wellness",
+    path: "/programs/health-wellness",
     Component: AboutHealthWellnessPage,
     ...healthMeta,
   },
   {
-    path: "/about/programs/environmental-initiatives",
+    path: "/programs/environmental-initiatives",
     Component: AboutEnvironmentalInitiativesPage,
     ...environmentMeta,
   },
   {
-    path: "/about/programs/supporting-farmers",
+    path: "/programs/supporting-farmers",
     Component: AboutSupportingFarmersPage,
     ...farmersMeta,
   },
   {
-    path: "/about/programs/community-development",
+    path: "/programs/community-development",
     Component: AboutCommunityDevelopmentPage,
     ...communityMeta,
   },
   {
-    path: "/about/programs/supplying-nutrition",
+    path: "/programs/supplying-nutrition",
     Component: AboutSupplyingNutritionPage,
     ...nutritionMeta,
   },
   {
-    path: "/about/programs/food-distribution-drive",
+    path: "/programs/food-distribution-drive",
     Component: AboutFoodDistributionDrivePage,
     ...foodDriveMeta,
   },
   {
-    path: "/about/programs/child-welfare-care",
+    path: "/programs/child-welfare-care",
     Component: AboutChildWelfarePage,
     ...childWelfareMeta,
   },
   {
-    path: "/about/programs/community-support",
+    path: "/programs/community-support",
     Component: AboutCommunitySupportPage,
     ...communitySupportMeta,
   },
   {
-    path: "/about/programs/healthcare-assistance",
+    path: "/programs/healthcare-assistance",
     Component: AboutHealthcareAssistancePage,
     ...healthcareMeta,
   },
   {
-    path: "/about/programs/education-for-all",
+    path: "/programs/education-for-all",
     Component: AboutEducationForAllPage,
     ...educationForAllMeta,
   },
   {
-    path: "/about/programs/women-empowerment",
+    path: "/programs/women-empowerment",
     Component: AboutWomenEmpowermentPage,
     ...womenEmpowermentMeta,
   },
   { path: "/about/vision", Component: AboutVisionPage, ...visionMeta },
   { path: "/blog", Component: BlogRoutePage, ...blogMeta },
   { path: "/blog/:slug", Component: BlogArticlePage, ...articleMeta },
+  { path: "/causes/:slug", Component: CauseDetailPage, ...causeMeta },
+  { path: "/donate/thank-you", Component: DonationThankYouPage, ...thankYouMeta },
   {
     path: "/privacy-policy-terms",
     Component: PrivacyPolicyTermsPage,
@@ -246,18 +255,78 @@ const routes = [
     ...refundMeta,
   },
   { path: "/contact", Component: ContactRoutePage, ...contactMeta },
+  { path: "/site-credits", Component: SiteCreditsRoutePage, ...siteCreditsMeta },
+  { path: "*", Component: NotFoundPage, ...notFoundMeta },
 ];
 
+const legacyRedirects = [
+  ["/about/programs", "/programs"],
+  ["/about/donate", "/donate"],
+  ["/about/get-involved", "/get-involved"],
+  ["/about/causes", "/causes"],
+];
+
+function canonicalPath(pathname) {
+  for (const [from, to] of legacyRedirects) {
+    if (pathname === from || pathname.startsWith(`${from}/`)) {
+      return `${to}${pathname.slice(from.length)}`;
+    }
+  }
+  return pathname;
+}
+
+function LegacyRedirect() {
+  const location = useLocation();
+  return (
+    <Navigate
+      to={`${canonicalPath(location.pathname)}${location.search}${location.hash}`}
+      replace
+    />
+  );
+}
+
+function AppRoutes() {
+  const pages = routes.filter((route) => route.path !== "*");
+  const notFound = routes.find((route) => route.path === "*");
+  const NotFound = notFound.Component;
+  return (
+    <Routes>
+      {pages.map(({ path, Component }) => (
+        <Route key={path} path={path} element={<Component />} />
+      ))}
+      {legacyRedirects.flatMap(([from]) => [
+        <Route key={from} path={from} element={<LegacyRedirect />} />,
+        <Route key={`${from}/*`} path={`${from}/*`} element={<LegacyRedirect />} />,
+      ])}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
+
 function DocumentMeta() {
-  const { pathname } = useLocation();
-  const current = routes.find((route) => route.path === pathname) ?? routes[0];
+  const location = useLocation();
+  const pathname = canonicalPath(location.pathname);
+  const { hash } = location;
+  const current = routes.find((route) => {
+    if (route.path === "*") return false;
+    if (route.path === pathname) return true;
+    const pattern = `^${route.path.replace(/:[^/]+/g, "[^/]+")}$`;
+    return new RegExp(pattern).test(pathname);
+  }) ?? routes.find((route) => route.path === "*");
 
   useEffect(() => {
     document.title = current.title;
     const description = document.querySelector('meta[name="description"]');
     if (description) description.setAttribute("content", current.description);
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ block: "start" });
+        return;
+      }
+    }
     window.scrollTo(0, 0);
-  }, [current, pathname]);
+  }, [current, pathname, hash]);
 
   return null;
 }
@@ -268,10 +337,6 @@ export default function App() {
   if (pathname.startsWith("/admin")) {
     return <AdminApp />;
   }
-  // On admin.<domain> the whole site is the admin panel, so send the bare root to it.
-  if (window.location.hostname.startsWith("admin.")) {
-    return <Navigate to="/admin" replace />;
-  }
 
   return (
     <>
@@ -280,23 +345,16 @@ export default function App() {
         <SiteHeader />
         <div key={pathname} className="page-enter">
           {pathname === "/" ? (
-            <Routes>
-              {routes.map(({ path, Component }) => (
-                <Route key={path} path={path} element={<Component />} />
-              ))}
-            </Routes>
+            <AppRoutes />
           ) : (
             <SitePage>
-              <Routes>
-                {routes.map(({ path, Component }) => (
-                  <Route key={path} path={path} element={<Component />} />
-                ))}
-              </Routes>
+              <AppRoutes />
             </SitePage>
           )}
         </div>
       </div>
       <Footer />
+      <DemoCheckoutHost />
     </>
   );
 }

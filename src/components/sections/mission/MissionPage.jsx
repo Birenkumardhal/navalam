@@ -1,26 +1,20 @@
-import Image from "@/components/next/Image";
-// import Link from "@/components/next/Link";
+import Image from "@/components/ui/Image";
+import Link from "@/components/ui/Link";
 import { NewsletterSection } from "@/components/sections/NewsletterSection";
 import { AssetImage } from "@/components/ui/AssetImage";
-import { Button } from "@/components/ui/Button";
 const smallBulletItems = [
-  "Empowerment through education, action opportunity",
-  "Compassion driven by care, empathy",
-  "Empowerment through education, action opportunity",
-  "Compassion driven by care, empathy",
+  "Listen first and respond to what each community needs.",
+  "Keep education, healthcare, nutrition, and community support close to home.",
+  "Work with local volunteers and partners who understand the community.",
+  "Follow up where possible so support can continue beyond a single visit.",
 ];
 const largeBulletItems = [
-  "Empowerment through education, action opportunity",
-  "Empowerment through education.",
-  "Empowerment through education.",
-  "Empowerment through education, action opportunity",
+  "Publish clear updates on how donations and partnerships are used.",
+  "Choose programmes that communities can sustain beyond one-day events.",
+  "Protect dignity in every meal, class, and healthcare activity.",
+  "Invite communities to help shape the next step of our work.",
 ];
-const stats = [
-  { value: "25+", label: "Education for All Lives Compassion" },
-  { value: "25+", label: "Education for All Lives Compassion" },
-  { value: "25+", label: "Education for All Lives Compassion" },
-  { value: "25+", label: "Education for All Lives Compassion" },
-];
+const principles = ["Clear Reporting", "Community Voice", "Dignity First", "Long-term Partnerships"];
 // function GradientCta({ href = "#", children, className = "" }) {
 //   return (
 //     <Link
@@ -35,7 +29,10 @@ function SmallChecklist() {
   return (
     <ul className="grid gap-y-9">
       {smallBulletItems.map((item) => (
-        <li key={item} className="flex items-start gap-[10px]">
+        <li
+          key={item}
+          className="flex justify-center lg:justify-start items-center lg:items-start gap-[10px]"
+        >
           <AssetImage
             src="/images/icons/mission-check-sm.svg"
             alt=""
@@ -43,7 +40,7 @@ function SmallChecklist() {
             height={24}
             className="mt-[2px] h-6 w-6 shrink-0"
           />
-          <span className="max-w-[442px] font-[family-name:var(--font-poppins)] text-[20px] font-light leading-[24px] text-foreground">
+          <span className="max-w-[442px] font-[family-name:var(--font-poppins)] text-[16px] font-light leading-[24px] text-foreground">
             {item}
           </span>
         </li>
@@ -55,15 +52,18 @@ function LargeChecklist() {
   return (
     <ul className="grid gap-y-[25px]">
       {largeBulletItems.map((item, index) => (
-        <li key={`${item}-${index}`} className="flex items-center gap-[32px]">
+        <li
+          key={`${item}-${index}`}
+          className="flex justify-center lg:justify-start items-center lg:items-start  gap-[10px]"
+        >
           <AssetImage
             src="/images/icons/mission-check-lg.svg"
             alt=""
-            width={44}
-            height={44}
-            className="mt-[2px] h-8 w-8 shrink-0"
+            width={24}
+            height={24}
+            className="mt-[2px] h-6 w-6 shrink-0"
           />
-          <span className="max-w-[670px] font-[family-name:var(--font-poppins)] text-[26px] font-light leading-[32px] text-foreground xl:text-[25px]">
+          <span className="max-w-[670px] font-[family-name:var(--font-poppins)] text-[15px] font-light leading-[32px] text-foreground xl:text-[20px]">
             {item}
           </span>
         </li>
@@ -80,19 +80,25 @@ export function MissionPage() {
             Our Mission
           </h1>
           <p className="mx-auto mt-5 max-w-[632px] text-center font-[family-name:var(--font-lato)] text-[22px] leading-[30px] text-foreground lg:text-[27px]">
-            Our initiatives reach people across different regions, driven by
-            compassion and purpose.
+            We exist to make education, healthcare, nutrition, sustainable
+            livelihoods, environmental action, and community support more
+            accessible to families and communities. We work to protect dignity,
+            empower people, and build healthier, stronger, and more resilient
+            communities.
           </p>
           <div className="mt-6 flex justify-center">
             {/* <GradientCta className="h-[53px] w-[220px] text-[20px] leading-normal">
               Support Our Mission
             </GradientCta> */}
-            <Button
-              size="md"
-              className="gradient-orange border-0 text-white shadow-[0px_6px_17px_0px_rgba(120,80,20,0)]"
-            >
+            {/* <Link href="/donate" className="gradient-orange inline-flex h-10 items-center justify-center rounded-full px-5 font-[family-name:var(--font-lato)] text-sm text-white">
               Support Our Mission
-            </Button>
+            </Link> */}
+            <Link
+              href="/donate"
+              className="gradient-orange inline-flex h-11 items-center justify-center rounded-full px-6 font-[family-name:var(--font-lato)] text-sm text-white sm:h-11 sm:px-8 sm:text-base"
+            >
+              Donate to Our Mission
+            </Link>
           </div>
         </div>
       </section>
@@ -112,22 +118,21 @@ export function MissionPage() {
 
       <section className="mx-auto max-w-[1400px] px-[27px] pb-16 pt-16 lg:px-[248px] lg:pb-[96px] lg:pt-[84px]">
         <p className="text-center font-[family-name:var(--font-lato)] text-[34px] leading-[1.1] text-black lg:text-[60px] lg:leading-[67px]">
-          What <span className="text-green">Drive Us</span>
+          What <span className="text-green">Drives Us</span>
         </p>
-        <p className="mx-auto mt-8 max-w-[878px] text-justify font-[family-name:var(--font-poppins)] text-[16px] font-light leading-[25px] text-[#3d3d3d] lg:text-[20px] lg:leading-[28px]">
-          At Nalvalam Foundation, our women empowerment initiative focuses on
-          enabling women to become confident, independent, and self-reliant. We
-          support women by creating opportunities that help them strengthen
-          their skills, improve their livelihoods, and make informed life
-          choices. At Nalvalam Foundation, our women empowerment initiative
-          focuses on enabling
+        <p className="mx-auto mt-8 max-w-[878px]  font-[family-name:var(--font-poppins)] text-[15px] text-center font-light leading-[25px] text-[#3d3d3d] lg:text-[15px] lg:leading-[28px]">
+          Every child who misses school, every family unable to access
+          healthcare, and every household facing food insecurity reflects a
+          real and urgent need. Navalam Foundation works with local partners to
+          provide practical support, protect dignity, and help communities
+          build lasting solutions.
         </p>
       </section>
 
       <section className="mx-auto max-w-[1400px] px-[27px] lg:px-[41px]">
-        <div className="rounded-[10px] bg-[#e2ecd2] px-8 py-10 lg:h-[500px] lg:px-[81px] lg:py-[32px]">
+        <div className="rounded-[10px] bg-[#e2ecd2] px-8 py-10 lg:min-h-[500px] lg:px-[81px] lg:py-[32px]">
           <h2 className="text-center font-[family-name:var(--font-lato)] text-[27px] leading-[1.15] text-black lg:text-[45px] lg:leading-[67px]">
-            How we Deliver Impact
+            How We Work
           </h2>
           <div className="mt-8 grid items-center gap-10 lg:mt-[34px] lg:grid-cols-[469px_425px] lg:justify-between">
             <SmallChecklist />
@@ -148,7 +153,7 @@ export function MissionPage() {
 
       <section className="mx-auto max-w-[1400px] px-[27px] pb-16 pt-16 lg:px-[41px] lg:pb-[50px] lg:pt-[50px]">
         <h2 className="text-center font-[family-name:var(--font-lato)] text-[27px] leading-[1.15] text-black lg:text-[45px] lg:leading-[67px]">
-          How we Deliver Impact
+          How We Stay Accountable
         </h2>
         <div className="mt-8 grid gap-10 lg:mt-[68px] lg:grid-cols-[462px_1fr] lg:items-start lg:gap-[67px]">
           <div className="relative mx-auto h-[256px] w-full max-w-[462px] overflow-hidden rounded-[19px] border-2 border-green lg:h-[300px]">
@@ -178,17 +183,14 @@ export function MissionPage() {
           <div className="absolute inset-0 bg-[rgba(128,178,48,0.9)]" />
         </div>
         <div className="relative mx-auto max-w-[1400px] px-[27px] py-12 lg:px-[222px] lg:py-[83px]">
-          <div className="grid gap-8 lg:grid-cols-4">
-            {stats.map((stat, index) => (
+          <div className="grid gap-8 lg:grid-cols-4 mx-auto">
+            {principles.map((label, index) => (
               <div
-                key={`${stat.value}-${index}`}
-                className={`text-white ${index < stats.length - 1 ? "lg:border-r lg:border-white/70" : ""} lg:pr-[47px]`}
+                key={label}
+                className={`flex items-center justify-center text-white text-center lg:justify-start lg:text-start ${index < principles.length - 1 ? "lg:border-r lg:border-white/70" : ""} lg:pr-[47px]`}
               >
-                <p className="font-[family-name:var(--font-poppins)] text-[35px] font-semibold leading-[39px] lg:text-[35px]">
-                  {stat.value}
-                </p>
-                <p className="mt-1 max-w-[193px] font-[family-name:var(--font-poppins)] text-[18px] font-medium leading-[26px] lg:text-[20px]">
-                  {stat.label}
+                <p className="font-[family-name:var(--font-poppins)] text-[24px] font-semibold leading-[32px] lg:text-[26px]">
+                  {label}
                 </p>
               </div>
             ))}
@@ -198,15 +200,24 @@ export function MissionPage() {
 
       <section className="mx-auto max-w-[1400px] px-[27px] py-16 text-center lg:py-[100px]">
         <h2 className="font-[family-name:var(--font-lato)] text-[32px] font-light leading-[1.15] text-black lg:text-[45px] lg:leading-[67px]">
-          Be a part of our <span className="text-green">Mission Today</span>
+          Be Part of <span className="text-green">Our Mission</span>
         </h2>
         <div className="mt-8 flex justify-center lg:mt-[39px]">
           {/* <GradientCta className="h-[68px] w-[302px] text-[26px] leading-normal max-w-full">
             Support Our Cause
           </GradientCta> */}
-          <Button  size="md" className="gradient-orange border-0 text-white shadow-[0px_6px_17px_0px_rgba(120,80,20,0)]">
-                  Support Our Cause
-                </Button>
+          {/* <Link
+            href="/get-involved"
+            className="gradient-orange inline-flex h-10 items-center justify-center rounded-full px-5 font-[family-name:var(--font-lato)] text-sm text-white"
+          >
+            Support Our Cause
+          </Link> */}
+          <Link
+            href="/donate"
+            className="gradient-orange inline-flex h-11 items-center justify-center rounded-full px-6 font-[family-name:var(--font-lato)] text-sm text-white sm:h-11 sm:px-8 sm:text-base"
+          >
+            Donate to Our Mission
+          </Link>
         </div>
       </section>
 

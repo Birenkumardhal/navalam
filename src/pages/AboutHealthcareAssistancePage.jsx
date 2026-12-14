@@ -1,9 +1,9 @@
 import { HealthcareAssistancePage } from "@/components/sections/programs/HealthcareAssistancePage";
 
 export const pageMeta = {
-  title: "Healthcare Assistance | Nalvalam Foundation",
+  title: "Healthcare Assistance | Navalam Foundation",
   description:
-    "Nalvalam Foundation brings basic healthcare, guidance, and health camps closer to families who need them.",
+    "Navalam Foundation brings basic healthcare, guidance, and health camps closer to families who need them.",
 };
 
 export default function AboutHealthcareAssistancePage() {

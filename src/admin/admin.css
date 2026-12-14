@@ -6,6 +6,156 @@
   font-weight: inherit;
 }
 
+.admin-app a,
+.admin-app button,
+.admin-app select,
+.admin-app summary,
+.admin-app label[for],
+.admin-app [role="button"] {
+  cursor: pointer;
+}
+
+.admin-app button:disabled,
+.admin-app select:disabled {
+  cursor: not-allowed;
+}
+
+.admin-nav-link,
+.admin-nav-link:hover,
+.admin-nav-link.is-active,
+.admin-nav-link.is-active:hover {
+  color: #fff;
+}
+
+.admin-nav-link {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.admin-nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.admin-nav-link.is-active,
+.admin-nav-link.is-active:hover {
+  background: #80b230;
+  color: #fff;
+}
+
+.admin-nav-link svg {
+  stroke: currentColor;
+}
+
+.admin-shell {
+  min-height: 100vh;
+}
+
+@media (min-width: 1024px) {
+  .admin-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    max-height: 100vh;
+  }
+}
+
+.admin-sidebar-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+
+@media (max-width: 767px) {
+  .admin-table {
+    min-width: 0 !important;
+  }
+
+  .admin-table thead {
+    display: none;
+  }
+
+  .admin-table,
+  .admin-table tbody,
+  .admin-table tr,
+  .admin-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-table tr {
+    padding: 4px 16px 12px;
+  }
+
+  .admin-table td {
+    padding: 8px 0;
+    white-space: normal;
+  }
+
+  .admin-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    color: #8a8478;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .admin-table td .w-36 {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .admin-shell {
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr);
+    transition: grid-template-columns 280ms ease;
+  }
+
+  .admin-shell.is-collapsed {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+}
+
+.admin-toast {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 16px;
+  border-width: 1px;
+  padding: 12px 14px;
+  box-shadow: 0 16px 40px rgba(20, 32, 23, 0.12);
+  animation: admin-toast-in 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.admin-toast-out {
+  animation: admin-toast-out 200ms ease forwards;
+}
+
+@keyframes admin-toast-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes admin-toast-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+.admin-menu {
+  transform-origin: top right;
+  animation: admin-menu 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes admin-menu {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
 .admin-enter {
   animation: admin-enter 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -55,12 +205,40 @@
   to { background-position: -100% 0; }
 }
 
+@keyframes login-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes login-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes login-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.login-float { animation: login-float 5.5s ease-in-out infinite; }
+.login-float-late { animation-delay: 0.8s; }
+.login-float-slow { animation-duration: 6.4s; animation-delay: 0.3s; }
+.login-spin { animation: login-spin 32s linear infinite; }
+.login-pulse { animation: login-pulse 4.5s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   .admin-enter,
   .admin-rise,
   .admin-bar,
   .admin-fill,
-  .admin-skeleton {
+  .admin-skeleton,
+  .login-float,
+  .login-float-late,
+  .login-float-slow,
+  .login-spin,
+  .login-pulse,
+  .admin-toast,
+  .admin-toast-out,
+  .admin-menu {
     animation: none;
   }
 
@@ -68,4 +246,26 @@
   .admin-app button {
     transition: none;
   }
+}
+
+/* Spinner used by the admin loaders and buttons. */
+.admin-spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border-style: solid;
+  border-color: rgba(128, 178, 48, 0.22);
+  border-top-color: #80b230;
+  border-right-color: #f18405;
+  animation: admin-spin 0.8s linear infinite;
+}
+
+.admin-spinner.border-white\/30 {
+  border-color: rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-right-color: #fff;
+}
+
+@keyframes admin-spin {
+  to { transform: rotate(360deg); }
 }

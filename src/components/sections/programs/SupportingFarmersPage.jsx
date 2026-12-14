@@ -1,26 +1,28 @@
 import { ProgramDetailPage } from "@/components/sections/programs/ProgramDetailPage";
+import { FaCloudSun, FaSeedling, FaStore, FaToolbox } from "react-icons/fa6";
 
-const care =
-  "Serving Society By Improving Lives Through Kindness, Care,";
 
 export function SupportingFarmersPage() {
   return (
     <ProgramDetailPage
       titleLead="Supporting"
       titleRest="Farmers"
-      subtitle="Standing with small farmers through practical guidance, fair access, and steadier livelihoods."
+      subtitle="We aim to support smallholder farmers through practical guidance, access to resources, and more secure livelihoods."
       heroImage="/images/programs/supporting-farmers.png"
       detailLead="Supporting"
       detailRest="Farmers"
       detailIntro="When farmers thrive, families and local food systems grow stronger."
-      detailBody="Nalvalam Foundation supports small and marginal farmers with seasonal guidance, access to essential inputs, and connections to fairer local markets. The program also shares simple practices that help fields cope with uncertain weather and protect soil for the next season. By standing beside farming families, we help them keep food on the table, send children to school, and stay rooted in the communities they feed."
+      detailBody="Navalam Foundation aims to support small and marginal farmers through seasonal guidance, access to essential inputs, and connections to fairer local markets. We hope to promote practical approaches that help farms adapt to changing weather and protect soil for future seasons. By supporting farming families, we aim to strengthen local food systems and community well-being."
       detailImage="/images/blog/card-1.png"
       detailAlt="Harvest and food grown by local farmers"
+      ctaLabel="Support Farmer Livelihoods"
+      ctaHref="/donate/one-time?cause=livelihoods-empowerment"
+      objectivesTitle="How We Aim to Support Farmers"
       objectives={[
-        { title: "Seasonal farming guidance", description: care },
-        { title: "Seed and tool support", description: care },
-        { title: "Local market linkages", description: care },
-        { title: "Climate-ready practices", description: care },
+        { title: "Seasonal Farming Guidance", description: "Timely advice on sowing, crop care, and harvesting so farmers can plan each season with greater confidence.", icon: <FaSeedling /> },
+        { title: "Seed and Tool Support", description: "Helping small and marginal farmers access essential inputs without taking on unmanageable debt.", icon: <FaToolbox /> },
+        { title: "Local Market Linkages", description: "Connecting farmers with fairer local buyers so they can sell their harvests with greater confidence.", icon: <FaStore /> },
+        { title: "Climate-Ready Practices", description: "Promoting simple soil and water practices that help farms adapt to changing weather and remain productive.", icon: <FaCloudSun /> },
       ]}
       gallery={[
         { src: "/images/programs/supporting-farmers.png", alt: "Farmers supported by the program" },

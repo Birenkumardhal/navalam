@@ -1,137 +1,198 @@
 import { useState } from "react";
-import Image from "@/components/next/Image";
+import Image from "@/components/ui/Image";
 import { Section } from "@/components/ui/Section";
 
 const testimonials = [
   {
-    name: "Hannah Schmitt",
-    role: "Lead designer",
-    avatar: "/images/testimonial-2.png",
+    name: "Rajesh Sharma",
+    role: "Business Owner. New Delhi, India",
+    avatar: "/images/testimonial/testi-1.jpg",
     quote:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus nibh mauris, nec turpis orci lectus maecenas. Suspendisse sed magna eget nibh in turpis.",
+      "I believe every child deserves an opportunity to build a better future. Supporting Navalam Foundation is my way of contributing to a society where education, care, and compassion reach those who need them most.",
   },
   {
-    name: "Hannah Schmitt",
-    role: "Lead designer",
-    avatar: "/images/testimonial-1.png",
+    name: "Priya Mehta",
+    role: "School Teacher. Mumbai, Maharashtra",
+    avatar: "/images/testimonial/testi-2.jpg",
     quote:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus nibh mauris, nec turpis orci lectus maecenas. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu. Faucibus venenatis felis id augue sit cursus pellentesque enim",
+      "Education can transform lives and create new opportunities. I believe in supporting initiatives that help children access learning resources and work toward a brighter future.",
   },
   {
-    name: "Hannah Schmitt",
-    role: "Lead designer",
-    avatar: "/images/testimonial-3.png",
+    name: "Amit Patel",
+    role: "Software Engineer.Bengaluru, Karnataka",
+    avatar: "/images/testimonial/testi-3.jpg",
     quote:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus nibh mauris, nec turpis orci lectus maecenas. Suspendisse sed magna eget nibh in turpis.",
+      "I believe small contributions can create meaningful change when we work together. I am glad to support a cause that aims to make a positive difference in people's lives.",
+  },
+
+  {
+    name: "Ananya Das",
+    role: "Medical Doctor. Bhubaneswar, Odisha",
+    avatar: "/images/testimonial/testi-4.jpg",
+    quote:
+      "I believe small contributions can create meaningful change when we work together. I am glad to support a cause that aims to make a positive difference in people's lives.",
+  },
+  {
+    name: "Vikram Singh",
+    role: "Chartered Accountant. Jaipur, Rajasthan",
+    avatar: "/images/testimonial/testi-5.jpg",
+    quote:
+      "I believe small contributions can create meaningful change when we work together. I am glad to support a cause that aims to make a positive difference in people's lives.",
+  },
+  {
+    name: "Neha Agarwal",
+    role: "Entrepreneur. Kolkata, West Bengal",
+    avatar: "/images/testimonial/testi-6.jpg",
+    quote:
+      "I believe small contributions can create meaningful change when we work together. I am glad to support a cause that aims to make a positive difference in people's lives.",
+  },
+  {
+    name: "Suresh Kumar",
+    role: "Civil Engineer. Bengaluru, Karnataka",
+    avatar: "/images/testimonial/testi-7.jpg",
+    quote:
+      "I believe small contributions can create meaningful change when we work together. I am glad to support a cause that aims to make a positive difference in people's lives.",
+  },
+  {
+    name: "Kavita Rao",
+    role: "HR Manager. Hyderabad, Telangana",
+    avatar: "/images/testimonial/testi-8.jpg",
+    quote:
+      "I believe small contributions can create meaningful change when we work together. I am glad to support a cause that aims to make a positive difference in people's lives.",
+  },
+  {
+    name: "Arvind Verma",
+    role: "Retired Government Officer. Lucknow, Uttar Pradesh",
+    avatar: "/images/testimonial/testi-9.jpg",
+    quote:
+      "I believe small contributions can create meaningful change when we work together. I am glad to support a cause that aims to make a positive difference in people's lives.",
   },
 ];
 
-function QuoteMark() {
-  return (
-    <span className="font-[family-name:var(--font-poppins)] text-2xl leading-none text-[#d0d0d0]" aria-hidden>
-      “
-    </span>
-  );
-}
-
 function TestimonialCard({ item, featured = false }) {
   return (
-    <article className={`relative ${featured ? "w-full max-w-[340px]" : "w-full max-w-[250px]"}`}>
-      <div
-        className={`absolute rounded-[40%] bg-yellow ${
-          featured
-            ? "-bottom-3 -right-2 h-28 w-16"
-            : "-bottom-3 -left-2 h-20 w-16"
-        }`}
+    <article
+      className={`flex h-full flex-col rounded-2xl border bg-white p-6 shadow-[0px_8px_24px_rgba(0,0,0,0.04)] ${
+        featured ? "border-green" : "border-[#ececec]"
+      }`}
+    >
+      <span
+        className="font-[family-name:var(--font-poppins)] text-5xl leading-none text-green"
         aria-hidden
-      />
-      {!featured ? (
-        <div className="absolute -bottom-1 -right-2 h-14 w-14 rounded-[40%] bg-yellow/90" aria-hidden />
-      ) : null}
-      <div className="relative rounded-[28px] bg-white px-5 pb-6 pt-12 text-center shadow-[0px_10px_30px_rgba(0,0,0,0.05)]">
+      >
+        “
+      </span>
+      <p className="mt-2 flex-1 text-sm leading-7 text-[#5c5c5c]">
+        {item.quote}
+      </p>
+      <div className="mt-6 flex items-center gap-3 border-t border-[#f0f0f0] pt-4">
         <Image
           src={item.avatar}
-          alt={item.name}
-          width={64}
-          height={64}
-          className={`absolute left-1/2 -translate-x-1/2 rounded-full object-cover ring-4 ring-white ${
-            featured ? "-top-8 h-16 w-16" : "-top-7 h-14 w-14"
-          }`}
+          alt=""
+          width={48}
+          height={48}
+          className="h-12 w-12 rounded-full object-cover"
         />
-        <p className="font-[family-name:var(--font-poppins)] text-base font-semibold text-[#2b2b2b]">
-          {item.name}
-        </p>
-        <p className="text-sm text-[#8a8a8a]">{item.role}</p>
-        <div className="mt-3">
-          <QuoteMark />
+        <div className="min-w-0 text-left">
+          <p className="font-[family-name:var(--font-poppins)] text-sm font-semibold text-[#2b2b2b]">
+            {item.name}
+          </p>
+          <p className="text-xs text-[#8a8a8a]">{item.role}</p>
         </div>
-        <p className="mt-2 text-left text-sm leading-6 text-[#6b6b6b]">{item.quote}</p>
       </div>
     </article>
   );
 }
 
+function ControlButton({ label, onClick, children }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e4e4e4] bg-white text-xl text-[#2b2b2b] transition hover:border-orange hover:text-orange"
+    >
+      {children}
+    </button>
+  );
+}
+
 export function TestimonialsSection() {
-  const [active, setActive] = useState(1);
-  const prev = () =>
-    setActive((index) => (index - 1 + testimonials.length) % testimonials.length);
-  const next = () => setActive((index) => (index + 1) % testimonials.length);
-  const left = testimonials[(active - 1 + testimonials.length) % testimonials.length];
-  const right = testimonials[(active + 1) % testimonials.length];
+  const [active, setActive] = useState(0);
+  const count = testimonials.length;
+  const prev = () => setActive((index) => (index - 1 + count) % count);
+  const next = () => setActive((index) => (index + 1) % count);
+  const leftIndex = (active - 1 + count) % count;
+  const rightIndex = (active + 1) % count;
 
   return (
     <Section>
-      <div className="rounded-[28px] bg-[#fbf6ee] px-4 py-10 sm:px-8 sm:py-12">
-        <div className="flex items-center justify-center gap-3 sm:gap-6">
-          <button
-            type="button"
-            aria-label="Previous testimonial"
-            onClick={prev}
-            className="flex h-9 w-9 items-center justify-center text-2xl text-[#2b2b2b] transition hover:text-orange"
-          >
-            ‹
-          </button>
-          <h2 className="section-title text-center text-[1.35rem] sm:text-[1.75rem]">
-            What Our Clients Say About Us
-          </h2>
-          <button
-            type="button"
-            aria-label="Next testimonial"
-            onClick={next}
-            className="flex h-9 w-9 items-center justify-center text-2xl text-[#2b2b2b] transition hover:text-orange"
-          >
-            ›
-          </button>
-        </div>
+      <div className="mx-auto max-w-2xl text-center">
+        <h2 className="section-title">
+          Voices from <span className="font-medium text-green">Our Community</span>
+        </h2>
+        <p className="section-copy mt-3">
+          A few words from people who have worked alongside the foundation.
+        </p>
+      </div>
 
-        <div className="mt-4 flex justify-center gap-1.5">
-          {testimonials.map((item, index) => (
-            <button
-              key={item.avatar}
-              type="button"
-              aria-label={`Go to testimonial ${index + 1}`}
-              onClick={() => setActive(index)}
-              className={`h-2 rounded-full transition-all ${
-                index === active ? "w-2 bg-orange" : "w-2 bg-[#d9d9d9]"
-              }`}
-            />
-          ))}
-        </div>
-
-        <div className="mt-12 hidden items-end justify-center gap-6 lg:flex">
-          <div className="-rotate-6">
-            <TestimonialCard item={left} />
-          </div>
-          <div className="z-10 -mb-2">
-            <TestimonialCard item={testimonials[active]} featured />
-          </div>
-          <div className="rotate-6">
-            <TestimonialCard item={right} />
-          </div>
-        </div>
-
-        <div className="mt-12 flex justify-center lg:hidden">
+      <div
+        className="mt-8"
+        aria-roledescription="carousel"
+        aria-label="Testimonials"
+      >
+        <div className="mx-auto max-w-xl md:hidden">
           <TestimonialCard item={testimonials[active]} featured />
+        </div>
+
+        <div className="hidden items-stretch gap-5 md:grid md:grid-cols-3">
+          <button
+            type="button"
+            onClick={() => setActive(leftIndex)}
+            className="text-left opacity-70 transition hover:opacity-100"
+            aria-label={`Show ${testimonials[leftIndex].name}`}
+          >
+            <TestimonialCard item={testimonials[leftIndex]} />
+          </button>
+          <TestimonialCard item={testimonials[active]} featured />
+          <button
+            type="button"
+            onClick={() => setActive(rightIndex)}
+            className="text-left opacity-70 transition hover:opacity-100"
+            aria-label={`Show ${testimonials[rightIndex].name}`}
+          >
+            <TestimonialCard item={testimonials[rightIndex]} />
+          </button>
+        </div>
+
+        <div className="mt-6 flex items-center justify-center gap-4">
+          <ControlButton label="Previous testimonial" onClick={prev}>
+            ‹
+          </ControlButton>
+          <div
+            className="flex items-center gap-2"
+            role="tablist"
+            aria-label="Choose a testimonial"
+          >
+            {testimonials.map((item, index) => (
+              <button
+                key={item.avatar}
+                type="button"
+                role="tab"
+                aria-selected={index === active}
+                aria-label={`Go to testimonial ${index + 1}`}
+                onClick={() => setActive(index)}
+                className={`h-2 rounded-full transition-all ${
+                  index === active
+                    ? "w-6 bg-orange"
+                    : "w-2 bg-[#d9d9d9] hover:bg-orange/70"
+                }`}
+              />
+            ))}
+          </div>
+          <ControlButton label="Next testimonial" onClick={next}>
+            ›
+          </ControlButton>
         </div>
       </div>
     </Section>

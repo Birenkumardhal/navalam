@@ -1,7 +1,7 @@
 function useNativeImg(src) {
     return src.endsWith(".svg");
 }
-/** Native img for SVG; Next/Image for raster photos. */
+/** Native img for icons and photos. */
 export function AssetImage({ src, alt, width, height, className = "", fill, }) {
     if (useNativeImg(src)) {
         if (fill) {

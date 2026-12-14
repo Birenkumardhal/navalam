@@ -1,26 +1,27 @@
 import { ProgramDetailPage } from "@/components/sections/programs/ProgramDetailPage";
+import { FaChildren, FaGraduationCap, FaHandshake, FaPeopleRoof } from "react-icons/fa6";
 
-const care =
-  "Serving Society By Improving Lives Through Kindness, Care,";
 
 export function CommunityDevelopmentPage() {
   return (
     <ProgramDetailPage
       titleLead="Community"
       titleRest="Development"
-      subtitle="Strengthening neighborhoods through shared skills, local leadership, and practical support."
+      subtitle="We aim to strengthen neighbourhoods through shared skills, local leadership, and practical support."
       heroImage="/images/programs/community-development.png"
       detailLead="Community"
       detailRest="Development"
       detailIntro="Communities flourish when people have the tools to shape their own future."
-      detailBody="Nalvalam Foundation partners with neighborhoods to build everyday capacity: skill sessions, youth activities, and support for the shared spaces people rely on. Residents help decide what comes first, so the work reflects local needs rather than a one-time visit. Over time, these efforts give families more ways to participate, look after one another, and keep progress going after a project ends."
+      detailBody="Navalam Foundation aims to work with local communities on practical activities such as skills learning, youth engagement, and care for shared spaces. Residents should help identify priorities so that future work reflects local needs rather than a one-time visit. Our goal is to encourage participation, local leadership, and stronger community connections."
       detailImage="/images/about/story-main.jpg"
       detailAlt="Community members learning together"
+      ctaHref="/donate/one-time?cause=community-development"
+      objectivesTitle="How We Support Community Development"
       objectives={[
-        { title: "Local skill building", description: care },
-        { title: "Youth engagement", description: care },
-        { title: "Shared community spaces", description: care },
-        { title: "Collective local action", description: care },
+        { title: "Local Skill Building", description: "We aim to support practical learning that residents can use in work, household activities, or community projects.", icon: <FaGraduationCap /> },
+        { title: "Youth Engagement", description: "We aim to create opportunities for young people to participate, learn, and contribute to community life.", icon: <FaChildren /> },
+        { title: "Shared Community Spaces", description: "We aim to support safe, welcoming spaces where neighbours can meet, learn, and work together.", icon: <FaPeopleRoof /> },
+        { title: "Collective Local Action", description: "We aim to listen to residents, identify local priorities, and support community-led solutions.", icon: <FaHandshake /> },
       ]}
       gallery={[
         { src: "/images/programs/community-development.png", alt: "Community development activity" },

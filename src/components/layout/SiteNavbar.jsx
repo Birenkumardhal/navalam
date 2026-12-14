@@ -1,5 +1,5 @@
-import Image from "@/components/next/Image";
-import Link from "@/components/next/Link";
+import Image from "@/components/ui/Image";
+import Link from "@/components/ui/Link";
 import { AboutContainer } from "@/components/sections/about/AboutContainer";
 const navLinks = [
     { label: "Home", href: "/" },
@@ -15,7 +15,7 @@ export function SiteNavbar({ activeLink = "About Us" }) {
     return (<AboutContainer className="relative z-30 pt-[52px] lg:px-0">
       <div className="relative hidden h-[109px] lg:block">
         <Link href="/" className="absolute left-[69px] top-0">
-          <Image src="/images/footer-logo.png" alt="Nalvalam Foundation" width={265} height={109} className="h-[109px] w-[265px] object-contain" priority/>
+          <Image src="/images/footer-logo.png" alt="Navalam Foundation" width={265} height={109} className="h-[109px] w-[265px] object-contain" priority/>
         </Link>
 
         <nav className="absolute left-[420px] top-[19px] h-[90px] w-[887px] rounded-full border-2 border-yellow backdrop-blur-[14.1px]" aria-label="Main navigation">
@@ -40,7 +40,7 @@ export function SiteNavbar({ activeLink = "About Us" }) {
 
       <div className="flex items-center justify-between px-[27px] lg:hidden">
         <Link href="/">
-          <Image src="/images/footer-logo.png" alt="Nalvalam Foundation" width={265} height={109} className="h-[70px] w-auto" priority/>
+          <Image src="/images/footer-logo.png" alt="Navalam Foundation" width={265} height={109} className="h-[70px] w-auto" priority/>
         </Link>
         <div className="flex h-12 items-center justify-center rounded-full border-2 border-yellow px-6">
           <span className="font-[family-name:var(--font-lato)] text-sm text-foreground">

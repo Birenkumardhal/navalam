@@ -1,42 +1,26 @@
-import path from "node:path";
 import express from "express";
-import { assertRuntimeConfig, env } from "./src/config/env.js";
-import { printBanner } from "./src/core/banner.js";
-import { logger } from "./src/core/logger.js";
+import path from "node:path";
+import { app as api, ready } from "./app.js";
 
-assertRuntimeConfig();
-
-const { app: api, ready } = await import("./src/app.js");
-const { disconnectDatabase } = await import("./src/config/database.js");
 await ready;
 
-const dist = path.resolve("dist");
-const uploads = path.resolve("public/uploads");
+const app = express();
+app.use(api);
 
-const server = express();
-server.use(api);
-// Images uploaded after the build only exist in public/uploads, so serve that folder directly.
-server.use("/uploads", express.static(uploads, { maxAge: "7d" }));
-server.use(express.static(dist));
-server.get(/^(?!\/api).*/, (_req, res) => {
+const dist = path.resolve("dist");
+// Hashed build files never change, so browsers can keep them; images are cached for 30 days; index.html is always fresh.
+app.use(express.static(dist, {
+  setHeaders(res, file) {
+    if (file.includes(`${path.sep}assets${path.sep}`)) res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+    else if (/\.(webp|avif|png|jpe?g|gif|svg|ico|mp4|webm)$/i.test(file)) res.setHeader("Cache-Control", "public, max-age=2592000");
+    else if (file.endsWith(".html")) res.setHeader("Cache-Control", "no-cache");
+  },
+}));
+app.get(/^(?!\/api).*/, (_req, res) => {
   res.sendFile(path.join(dist, "index.html"));
 });
 
-const http = server.listen(env.port, () => {
-  printBanner({ url: `http://localhost:${env.port}`, mode: env.nodeEnv });
+const port = Number(process.env.PORT) || 3000;
+app.listen(port, () => {
+  console.log(`Navalam site listening on http://localhost:${port}`);
 });
-
-let closing = false;
-async function shutdown(signal) {
-  if (closing) return;
-  closing = true;
-  logger.info(`${signal} received, shutting down`);
-  http.close(async () => {
-    await disconnectDatabase();
-    process.exit(0);
-  });
-  setTimeout(() => process.exit(1), 10_000).unref();
-}
-
-process.on("SIGINT", () => shutdown("SIGINT"));
-process.on("SIGTERM", () => shutdown("SIGTERM"));

@@ -1,217 +1,362 @@
-import Image from "@/components/next/Image";
-import Link from "@/components/next/Link";
+import { useEffect, useMemo, useState } from "react";
+import { api } from "@/lib/api";
+import Image from "@/components/ui/Image";
+import Link from "@/components/ui/Link";
 import { NewsletterSection } from "@/components/sections/NewsletterSection";
-import { AboutContainer } from "@/components/sections/about/AboutContainer";
-import { ImpactNewsSubscription } from "@/components/sections/impact-news/ImpactNewsSubscription";
-const heroDescription = "We work together to uplift communities through compassion, action, sustainability, and long-term social impact. ";
-const initiativeDescription = "We work together to uplift communities through compassion, action, sustainability, and long-term social impact. ";
-const newsListDescription = "We work together to uplift communities through compassion, action, sustainability, and long-term social impact. ";
-const initiativeTitles = [
-    "NGO Organizes Free Health Camp for Underprivileged Communities",
-    "Youth-Led NGO Hosts Skill Development Workshop",
+import { VideoEmbed } from "@/components/ui/VideoEmbed";
+
+const tabs = [
+  { key: "all", label: "All" },
+  { key: "education", label: "Education", match: /educat|school|learn/i },
+  { key: "health", label: "Health", match: /health|medic|care/i },
+  { key: "nutrition", label: "Nutrition", match: /nutrit|food|meal/i },
+  { key: "community", label: "Community", match: /communit|women|farm|environment|child|update/i },
+  { key: "videos", label: "Videos" },
 ];
-const newsListItems = [
-    {
-        image: "/images/impact-news/list-thumb-1.png",
-        date: "NGO Highlights -03 June 2026",
-        title: "Ighting Hunger Together: NGO Mobilizes Volunteers Across.",
-    },
-    {
-        image: "/images/impact-news/list-thumb-2.png",
-        date: "NGO Highlights -03 June 2026",
-        title: "Ighting Hunger Together: NGO Mobilizes Volunteers Across.",
-    },
-    {
-        image: "/images/impact-news/list-thumb-3.png",
-        date: "NGO Highlights -03 June 2026",
-        title: "Ighting Hunger Together: NGO Mobilizes Volunteers Across.",
-    },
+
+// Shown until stories are published from Admin → Blogs.
+const fallbackPosts = [
+  {
+    id: "f1",
+    title: "Supporting learning close to home",
+    excerpt: "A look at how practical support can help children stay connected to education.",
+    category: "Education",
+    image: "/images/impact-news/featured-large.png",
+    href: "/about/impact-news/providing-nutritious-food",
+    date: "2026-06-03",
+    featured: true,
+  },
+  {
+    id: "f2",
+    title: "Health guidance for families",
+    excerpt: "Basic checks and referrals closer to home for families who find it hard to reach a clinic.",
+    category: "Health",
+    image: "/images/impact-news/list-thumb-2.png",
+    href: "/about/impact-news/providing-nutritious-food",
+    date: "2026-05-18",
+  },
+  {
+    id: "f3",
+    title: "Nutrition and food support",
+    excerpt: "Working with local partners so children can access regular, nutritious meals.",
+    category: "Nutrition",
+    image: "/images/impact-news/list-thumb-1.png",
+    href: "/about/impact-news/providing-nutritious-food",
+    date: "2026-05-12",
+  },
+  {
+    id: "f4",
+    title: "Working with local communities",
+    excerpt: "Residents help choose priorities so our work reflects local needs.",
+    category: "Community",
+    image: "/images/impact-news/list-thumb-3.png",
+    href: "/about/impact-news/providing-nutritious-food",
+    date: "2026-05-08",
+  },
 ];
-const featuredCards = [
-    {
-        image: "/images/impact-news/news-card-1.png",
-        showBadge: true,
-    },
-    {
-        image: "/images/impact-news/news-card-2.png",
-        showBadge: false,
-    },
-];
-function NewsCardOverlay({ image, showBadge = false, }) {
-    return (<article className="relative h-[208px] w-full overflow-hidden rounded-[21px] sm:h-[240px] lg:h-[277px]">
-      <Image src={image} alt="" fill className="object-cover" sizes="519px"/>
-      {showBadge ? (<div className="absolute left-0 top-0 flex h-[53px] w-[149px] items-center justify-center rounded-[2px] bg-[#c5b9b9]">
-          <span className="font-[family-name:var(--font-poppins)] text-[26px] font-medium leading-[44px] text-white">
-            Today
-          </span>
-        </div>) : null}
-      <div className="absolute inset-x-0 bottom-0 h-[143px] bg-gradient-to-b from-transparent via-[rgba(39,39,39,0.4)] to-[rgba(0,0,0,0.7)]"/>
-      <div className="absolute bottom-5 left-5 right-5">
-        <p className="font-[family-name:var(--font-poppins)] text-[15px] leading-[26px] text-[#ffe3e3]">
-          NGO Highlights -03 June 2026
-        </p>
-        <p className="mt-1 font-[family-name:var(--font-poppins)] text-[16px] font-medium leading-[20px] text-[#ffe3e3]">
-          Ighting Hunger Together: NGO Mobilizes Volunteers Across.
-        </p>
-      </div>
-    </article>);
+
+function formatDay(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(date);
 }
-function NewsListItem({ image, date, title, description, showDivider = true, href = "/about/impact-news/providing-nutritious-food", }) {
-    return (<div>
-      <div className="flex flex-col gap-6 py-8 sm:flex-row sm:items-center lg:gap-10">
-        <Link href={href} className="relative h-[168px] w-full shrink-0 overflow-hidden rounded-[20px] sm:h-[217px] sm:w-[263px]">
-          <Image src={image} alt="" fill className="object-cover" sizes="329px"/>
+
+function tabFor(post) {
+  const text = `${post.category} ${post.title}`;
+  const found = tabs.find((tab) => tab.match && tab.match.test(text));
+  return found?.key || "community";
+}
+
+function CalendarIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+      <rect x="3.5" y="5" width="17" height="15" rx="2" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function ArrowRight() {
+  return (
+    <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <path d="M4 10h12M11 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function CategoryChip({ children }) {
+  return (
+    <span className="rounded-full bg-[rgba(128,178,48,0.15)] px-3 py-0.5 font-[family-name:var(--font-lato)] text-xs font-bold text-[#3f6212]">
+      {children}
+    </span>
+  );
+}
+
+function FeaturedStory({ post }) {
+  return (
+    <article className="grid overflow-hidden rounded-[24px] border border-black/10 bg-white shadow-[0_8px_24px_rgba(0,0,0,0.05)] sm:grid-cols-[1.15fr_1fr]">
+      <div className="relative h-60 sm:h-auto sm:min-h-[300px]">
+        <Image src={post.image} alt={post.title} fill className="object-cover" sizes="(max-width: 640px) 100vw, 520px" />
+      </div>
+      <div className="flex flex-col justify-center p-6 lg:p-7">
+        <span className="w-fit rounded-full bg-[rgba(128,178,48,0.18)] px-3 py-1 font-[family-name:var(--font-lato)] text-xs font-bold text-[#3f6212]">
+          Featured Story
+        </span>
+        <h2 className="mt-4 font-[family-name:var(--font-poppins)] text-[26px] font-semibold leading-[1.2] text-[#1f4d1a] lg:text-[30px]">
+          {post.title}
+        </h2>
+        {post.excerpt ? (
+          <p className="mt-3 font-[family-name:var(--font-poppins)] text-[15px] leading-6 text-[#3f3f3f]">{post.excerpt}</p>
+        ) : null}
+        {post.date ? (
+          <p className="mt-4 flex items-center gap-2 text-sm text-[#525252]">
+            <CalendarIcon />
+            {formatDay(post.date)}
+          </p>
+        ) : null}
+        <Link
+          href={post.href}
+          className="gradient-orange mt-5 inline-flex h-11 w-fit items-center justify-center rounded-full px-7 font-[family-name:var(--font-lato)] text-base text-white"
+        >
+          Read Story
         </Link>
-        <div className="min-w-0 flex-1">
-          <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[26px] text-[#b5b5b5] lg:text-[15px]">
-            {date}
-          </p>
-          <Link href={href}>
-            <h3 className="mt-2 font-[family-name:var(--font-poppins)] text-[25px] font-medium leading-[1.2] text-[#232222] transition-opacity hover:opacity-70 lg:text-[24px] lg:leading-[32px]">
-              {title}
-            </h3>
-          </Link>
-          <p className="mt-4 max-w-[383px] font-[family-name:var(--font-poppins)] text-[16px] font-light leading-[20px] text-[#959595] lg:text-[15px]">
-            {description}
-          </p>
+      </div>
+    </article>
+  );
+}
+
+function VideoCard({ post }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <article className="flex flex-col overflow-hidden rounded-[24px] border border-black/10 bg-white shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+      {playing ? (
+        <VideoEmbed url={post.videoUrl} title={post.title} poster={post.image} autoPlay className="!rounded-none" />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setPlaying(true)}
+          className="group relative block aspect-video w-full overflow-hidden bg-black"
+          aria-label={`Play video: ${post.title}`}
+        >
+          {post.image ? <Image src={post.image} alt="" fill className="object-cover opacity-90 transition group-hover:opacity-100" sizes="520px" /> : null}
+          <span className="absolute left-4 top-4 rounded-full bg-[rgba(220,240,190,0.95)] px-3 py-1 font-[family-name:var(--font-lato)] text-xs font-bold text-[#3f6212]">
+            Video
+          </span>
+          <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-white bg-black/30 text-white transition group-hover:scale-105">
+            <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7" fill="currentColor" aria-hidden>
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+        </button>
+      )}
+      <div className="flex flex-1 flex-col justify-between gap-3 p-5">
+        <h2 className="font-[family-name:var(--font-poppins)] text-xl font-semibold leading-snug text-[#1f4d1a]">{post.title}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {post.videoDuration ? (
+            <span className="flex items-center gap-2 text-sm text-[#525252]">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+                <rect x="3" y="6" width="13" height="12" rx="2" />
+                <path d="m16 10 5-3v10l-5-3" strokeLinejoin="round" />
+              </svg>
+              {post.videoDuration}
+            </span>
+          ) : <span />}
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            className="gradient-orange inline-flex h-11 items-center justify-center rounded-full px-6 font-[family-name:var(--font-lato)] text-base text-white"
+          >
+            Watch Video
+          </button>
         </div>
       </div>
-      {showDivider ? (<div className="h-px w-full bg-[#e5e5e5]"/>) : null}
-    </div>);
+    </article>
+  );
 }
+
+function UpdateCard({ post }) {
+  const label = tabs.find((tab) => tab.key === tabFor(post))?.label || post.category;
+  return (
+    <article className="flex flex-col overflow-hidden rounded-[20px] border border-black/10 bg-white shadow-[0_6px_18px_rgba(0,0,0,0.04)] transition hover:-translate-y-1">
+      <Link href={post.href} className="relative block h-44">
+        <Image src={post.image} alt={post.title} fill className="object-cover" sizes="(max-width: 640px) 100vw, 340px" />
+        {post.videoUrl ? (
+          <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-bold text-[#3f6212]">Video</span>
+        ) : null}
+      </Link>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="font-[family-name:var(--font-poppins)] text-lg font-semibold leading-snug text-[#1f2a1c]">
+          <Link href={post.href} className="hover:text-green">{post.title}</Link>
+        </h3>
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-[#525252]">
+          <CategoryChip>{label}</CategoryChip>
+          {post.date ? (
+            <span className="flex items-center gap-1.5">
+              <CalendarIcon />
+              {formatDay(post.date)}
+            </span>
+          ) : null}
+        </div>
+        <Link href={post.href} className="mt-auto inline-flex items-center gap-2 pt-4 font-[family-name:var(--font-lato)] text-base font-bold text-orange hover:opacity-80">
+          Read More
+          <ArrowRight />
+        </Link>
+      </div>
+    </article>
+  );
+}
+
 export function ImpactNewsPage() {
-    return (<main className="overflow-x-hidden bg-white">
+  const [posts, setPosts] = useState(fallbackPosts);
+  const [tab, setTab] = useState("all");
 
-      <section className="relative pb-16 lg:pb-[20px]">
-        <AboutContainer>
-          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,544px)] lg:gap-x-8">
-            <div className="">
-              <p className="font-[family-name:var(--font-poppins)] text-[22px] leading-none text-[#232222] lg:text-[15px] ">
-                <span>Impact </span>
-                <span className="font-medium">stories-</span>
-              </p>
+  useEffect(() => {
+    const controller = new AbortController();
+    api("/api/posts?limit=50", { signal: controller.signal, timeout: 30000 })
+      .then((data) => {
+        if (!data?.posts?.length) return;
+        setPosts(data.posts.map((post) => ({
+          id: post.id,
+          title: post.title.replace(/\s*&\s*/g, " and "),
+          excerpt: post.excerpt,
+          category: post.category,
+          image: post.image || "/images/blog.jpg",
+          href: `/blog/${post.slug}`,
+          date: post.publishedAt || post.createdAt,
+          featured: post.featured,
+          videoUrl: post.videoUrl,
+          videoDuration: post.videoDuration,
+        })));
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
 
-              <h1 className="mt-6 max-w-[720px] font-[family-name:var(--font-poppins)] text-[29px] font-light leading-[1.15] text-[#232222] lg:text-[60px] lg:leading-[44px]">
-                <span>Singal We </span>
-                <span className="font-medium text-green underline decoration-solid underline-offset-4">
-                  Empower
-                </span>
-                <br />
-                <span className="font-light">Lives</span>
-                <span className="font-normal"> Compassion</span>
-              </h1>
+  const stories = posts.filter((post) => !post.videoUrl);
+  const videos = posts.filter((post) => post.videoUrl);
+  const featured = stories.find((post) => post.featured) || stories[0] || null;
+  const video = videos.find((post) => post.featured) || videos[0] || null;
 
-              <p className="mt-6 max-w-[526px] font-[family-name:var(--font-poppins)] text-[15px] font-light leading-[20px] text-[#a8a8a8]">
-                {heroDescription}
-              </p>
+  const updates = useMemo(() => {
+    if (tab === "videos") return videos;
+    const pool = posts.filter((post) => post.id !== featured?.id && post.id !== video?.id);
+    const list = tab === "all" ? pool : posts.filter((post) => !post.videoUrl && tabFor(post) === tab);
+    return list;
+  }, [posts, videos, tab, featured, video]);
 
-              <div className="mt-10 flex items-center gap-5 ">
-                <div>
-                  <p className="font-[family-name:var(--font-poppins)] text-[32px] font-semibold leading-[39px] text-orange lg:text-[34px]">
-                    2500+
-                  </p>
-                  <p className="font-[family-name:var(--font-poppins)] max-w-[300px] text-[20px] leading-[26px] text-[#232222] mt-2 lg:text-[22px]">
-                    Single Impact stories and drives growth.
-                  </p>
-                </div>
-                <div>
-                  <p className="font-[family-name:var(--font-poppins)] text-[32px] font-semibold leading-[39px] text-orange lg:text-[34px]">
-                    250+
-                  </p>
-                  <p className="font-[family-name:var(--font-poppins)] text-[20px] leading-[26px] text-[#232222] max-w-[300px] mt-2 lg:text-[22px]">
-                    Single Impact stories and drives growth.
-                  </p>
-                </div>
-              </div>
-            </div>
+  const shown = updates.slice(0, tab === "all" ? 4 : 8);
 
-            <div className="relative mx-auto h-[385px] w-full max-w-[544px] lg:mr-0 lg:h-[480px]">
-              <div className="absolute left-0 top-0 h-[311px] w-[min(100%,282px)] overflow-hidden rounded-bl-[164px] rounded-tl-[168px] rounded-tr-[168px] lg:h-[480px]">
-                <Image src="/images/impact-news/hero-main.png" alt="Community members in a village" fill className="object-cover object-[20%_center]" sizes="352px" priority/>
-              </div>
-
-              <div className="absolute right-0 top-0 h-[185px] w-[min(48%,254px)] overflow-hidden rounded-br-[126px] rounded-tl-[126px] rounded-tr-[126px] sm:h-[230px]">
-                <Image src="/images/impact-news/hero-circle-top.png" alt="Volunteers in orange clothing" fill className="object-cover" sizes="317px"/>
-              </div>
-              <div className="absolute bottom-0 right-0 h-[285px] w-[min(48%,254px)] overflow-hidden rounded-br-[126px] rounded-tl-[126px] rounded-bl-[126px] sm:h-[230px]">
-                <Image src="/images/impact-news/hero-circle-bottom.png" alt="Community gathering" fill className="object-cover" sizes="317px"/>
-              </div>
-
-            </div>
+  return (
+    <main className="overflow-x-hidden bg-[#fbfcf8]">
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#eef6e4_0%,#f6faef_100%)]">
+        <svg viewBox="0 0 400 200" className="pointer-events-none absolute bottom-0 right-0 hidden h-[200px] w-[420px] text-[#cfe6b0] md:block" aria-hidden>
+          <path d="M0 200C80 120 200 90 400 110V200Z" fill="currentColor" opacity="0.55" />
+          <path d="M300 160c10-40 40-70 80-80-10 40-40 70-80 80Zm-10-30c-30-20-40-50-35-80 30 15 45 45 35 80Z" fill="#80b230" opacity="0.6" />
+        </svg>
+        <div className="relative mx-auto max-w-[1400px] px-5 py-10 sm:px-6 lg:px-8 lg:py-14">
+          <h1 className="font-[family-name:var(--font-poppins)] text-[38px] font-bold leading-tight text-[#1f4d1a] lg:text-[56px]">
+            Impact and News
+          </h1>
+          <p className="mt-2 font-[family-name:var(--font-poppins)] text-[22px] font-medium text-green lg:text-[28px]">
+            Stories of Community Care
+          </p>
+          <p className="mt-3 max-w-2xl font-[family-name:var(--font-poppins)] text-[16px] leading-7 text-[#3f3f3f] lg:text-lg">
+            Updates from Navalam Foundation about our programmes, partnerships, and the people and communities we serve.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            {["Programme Updates", "Community Stories"].map((label) => (
+              <span key={label} className="rounded-full border border-green/40 bg-white px-4 py-2 font-[family-name:var(--font-lato)] text-sm font-semibold text-[#3f6212]">
+                {label}
+              </span>
+            ))}
           </div>
-        </AboutContainer>
+        </div>
       </section>
 
-      <section className="bg-[#fafafa]">
-        <AboutContainer>
-          <h2 className="text-center font-[family-name:var(--font-poppins)] text-[29px] font-light leading-[1.15] text-[#232222] lg:text-[45px] lg:leading-[44px]">
-            <span className="font-medium text-orange">News</span>
-            <span> & announcements</span>
+      <section className="mx-auto max-w-[1400px] px-5 pt-6 sm:px-6 lg:px-8">
+        <div role="tablist" aria-label="Filter stories" className="flex flex-wrap gap-3">
+          {tabs.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              role="tab"
+              aria-selected={tab === item.key}
+              onClick={() => setTab(item.key)}
+              className={`rounded-full border px-5 py-2 font-[family-name:var(--font-lato)] text-[15px] transition ${
+                tab === item.key
+                  ? "border-[#2f6b1f] bg-[#2f6b1f] font-bold text-white"
+                  : "border-green/50 bg-white text-[#232222] hover:border-green"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        {tab === "all" && (featured || video) ? (
+          <div className={`mt-6 grid gap-6 ${featured && video ? "lg:grid-cols-[1.45fr_1fr]" : ""}`}>
+            {featured ? <FeaturedStory post={featured} /> : null}
+            {video ? <VideoCard post={video} /> : null}
+          </div>
+        ) : null}
+      </section>
+
+      <section className="mx-auto max-w-[1400px] px-5 py-10 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="font-[family-name:var(--font-poppins)] text-[28px] font-bold text-[#1f4d1a] lg:text-[36px]">
+            {tab === "videos" ? "Videos" : tab === "all" ? "Latest Updates" : `${tabs.find((item) => item.key === tab)?.label} Updates`}
           </h2>
-
-          <div className="mt-12 grid gap-12 lg:mt-[65px] lg:grid-cols-[minmax(0,1fr)_minmax(0,594px)] lg:items-center lg:gap-x-10">
-            <div>
-              <h3 className="font-[family-name:var(--font-lato)] text-[32px] font-normal leading-[1.1] text-[#232222] lg:text-[45px] lg:leading-[67px]">
-                <span>NGO&apos;s </span>
-                <span className="text-[32px] lg:text-[24px]"> </span>
-                <span>GrassrootsInitiative</span>
-              </h3>
-              <p className="font-[family-name:var(--font-lato)] text-[32px] font-normal leading-[1.1] text-green lg:text-[24px] lg:leading-[41px]">
-                Villages
-              </p>
-
-              <p className="mt-6 max-w-[383px] font-[family-name:var(--font-poppins)] text-[15px] font-light leading-[20px] text-[#959595] lg:mt-1 lg:text-[15px]">
-                {initiativeDescription}
-              </p>
-
-              <div className="mt-8 space-y-2 font-[family-name:var(--font-poppins)] text-[20px] leading-[26px] text-[#232222] lg:text-[18px]">
-                {initiativeTitles.map((title) => (<p key={title}>{title}</p>))}
-              </div>
-{/* 
-              <Link href="/about/impact-news/providing-nutritious-food" className="mt-10 inline-flex h-[53px] w-[176px] items-center justify-center rounded-full gradient-orange font-[family-name:var(--font-lato)] text-[20px] text-white shadow-[0px_6px_17px_0px_rgba(120,80,20,0)] transition-opacity hover:opacity-90">
-                Learn More..
-              </Link> */}
-              <Link
-                            href="#bank-details-card"
-                            className="mt-8 inline-flex h-[40px] w-[150px] items-center justify-center rounded-full gradient-orange font-[family-name:var(--font-lato)] text-[20px] text-white shadow-[0px_6px_17px_0px_rgba(120,80,20,0)] lg:h-[50px] lg:text-[15px]"
-                          >
-                            Learn More..
-                          </Link>
-            </div>
-
-            <div className="relative rounded-tl-[67px] bg-[rgba(247,183,13,0.1)] px-6 py-8 sm:rounded-tl-[118px] sm:p-8 lg:px-15 lg:py-20">
-              <div className="space-y-6">
-                {featuredCards.map((card) => (<NewsCardOverlay key={card.image} image={card.image} showBadge={card.showBadge}/>))}
-              </div>
-            </div>
+          <Link
+            href="/blog"
+            className="inline-flex h-11 items-center justify-center rounded-full border-2 border-orange px-6 font-[family-name:var(--font-lato)] text-base font-bold text-orange transition hover:bg-orange hover:text-white"
+          >
+            View All Updates
+          </Link>
+        </div>
+        {shown.length ? (
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {shown.map((post) => (
+              tab === "videos" ? <VideoCard key={post.id} post={post} /> : <UpdateCard key={post.id} post={post} />
+            ))}
           </div>
-        </AboutContainer>
+        ) : (
+          <p className="mt-6 rounded-2xl bg-white px-5 py-8 text-center font-[family-name:var(--font-poppins)] text-[#667085]">
+            {tab === "videos" ? "Videos will appear here soon." : "New stories in this area will appear here soon."}
+          </p>
+        )}
       </section>
 
-      <section id="news-list" className="py-16 lg:py-[30px]">
-        <AboutContainer>
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,831px)_minmax(0,568px)] lg:gap-x-10">
-            <div>
-              {newsListItems.map((item, index) => (<NewsListItem key={item.image} image={item.image} date={item.date} title={item.title} description={newsListDescription} showDivider={index < newsListItems.length - 1}/>))}
-            </div>
-
-            <div className="relative mx-auto h-[385px] w-full max-w-[568px] overflow-hidden lg:mx-0 lg:h-[800px]">
-              <Image src="/images/impact-news/featured-large.png" alt="Children smiling together" fill className="object-cover" sizes="710px"/>
-              <div className="absolute inset-x-0 bottom-0 h-[224px] bg-gradient-to-b from-transparent via-[rgba(39,39,39,0.4)] to-[rgba(0,0,0,0.7)] lg:h-[267px]"/>
-              <div className="absolute bottom-8 left-6 right-6 lg:bottom-10 lg:left-8 lg:right-8">
-                <p className="font-[family-name:var(--font-poppins)] text-[16px] leading-[26px] text-[#ffe3e3] lg:text-[15px]">
-                  NGO Highlights -03 June 2026
-                </p>
-                <p className="mt-2 font-[family-name:var(--font-poppins)] text-[25px] font-medium leading-[1.2] text-[#ffe3e3] lg:text-[24px] lg:leading-[27px]">
-                  Ighting Hunger Together: NGO Mobilizes Volunteers Across.
-                </p>
-              </div>
-            </div>
+      <section className="mx-auto max-w-[1400px] px-5 pb-12 sm:px-6 lg:px-8">
+        <div className="relative flex flex-col items-start justify-between gap-4 overflow-hidden rounded-[20px] bg-[#e5f1d4] px-6 py-6 sm:flex-row sm:items-center lg:px-12">
+          <div className="flex items-center gap-5">
+            <svg viewBox="0 0 64 64" className="hidden h-14 w-14 text-green sm:block" aria-hidden>
+              <path d="M32 60V30" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+              <path d="M32 34C20 34 12 26 12 14c12 0 20 8 20 20Zm0-6c0-12 8-20 20-20 0 12-8 20-20 20Z" fill="currentColor" />
+            </svg>
+            <h2 className="font-[family-name:var(--font-poppins)] text-[26px] font-bold text-[#1f4d1a] lg:text-[34px]">
+              Stay connected
+            </h2>
           </div>
-        </AboutContainer>
+          <Link
+            href="#stay-connected"
+            onClick={(event) => {
+              const target = document.getElementById("stay-connected");
+              if (!target) return;
+              event.preventDefault();
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              target.querySelector("input")?.focus({ preventScroll: true });
+            }}
+            className="gradient-orange inline-flex h-12 items-center justify-center rounded-full px-8 font-[family-name:var(--font-lato)] text-base font-bold text-white"
+          >
+            Get Updates
+          </Link>
+        </div>
       </section>
 
-      <ImpactNewsSubscription />
-      <NewsletterSection />
-    </main>);
+      <div id="stay-connected" className="scroll-mt-28">
+        <NewsletterSection />
+      </div>
+    </main>
+  );
 }

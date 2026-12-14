@@ -5,7 +5,7 @@ const sections = [
     title: "1. Purpose",
     type: "paragraph",
     content:
-      "This Refund Policy explains how Nalvalam Foundation handles money given through the website or other official donation channels. Donations support education, health, food, and community programs.",
+      "This Refund Policy explains how Navalam Foundation handles money given through the website or other official donation channels. Donations support education, health, food, and community programs.",
   },
   {
     title: "2. Voluntary Donations",
@@ -26,7 +26,7 @@ const sections = [
     title: "4. How to Request a Review",
     type: "list",
     items: [
-      "Write to nalvalaminfo@ngo.com or use the Contact Us page.",
+      "Use the Contact Us page or the email address shown there.",
       "Include the donor name, date, amount, and any payment reference you received.",
       "Tell us whether the request is for a duplicate charge, a mistake, or an unauthorized payment.",
     ],
@@ -53,7 +53,7 @@ const sections = [
     title: "8. Contact",
     type: "paragraph",
     content:
-      "Refund questions can be sent through the Contact Us page or to nalvalaminfo@ngo.com. Please include the payment details so we can find the transaction.",
+      "Refund questions can be sent through the Contact Us page or to the email address shown on that page. Please include the payment details so we can find the transaction.",
   },
 ];
 

@@ -131,10 +131,91 @@ font-size: clamp(35px, 10vw, 65px);
   white-space: nowrap;
 }
 
+@keyframes newsletter-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes newsletter-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes newsletter-check-pop {
+  0% { transform: scale(0.7); }
+  70% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes newsletter-draw {
+  from { stroke-dashoffset: 160; }
+  to { stroke-dashoffset: 0; }
+}
+
+.newsletter-modal-overlay {
+  animation: newsletter-overlay-in 0.25s ease;
+}
+
+.newsletter-modal-card {
+  animation: newsletter-card-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.newsletter-check {
+  animation: newsletter-check-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.newsletter-check-circle,
+.newsletter-check-mark {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: newsletter-draw 0.7s ease forwards;
+}
+
+.newsletter-check-mark {
+  animation-delay: 0.2s;
+}
+
+@keyframes not-found-float {
+  0%,
+  100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes not-found-ring {
+  from { transform: scale(0.92); opacity: 0.45; }
+  to { transform: scale(1.12); opacity: 0; }
+}
+
+.not-found-float {
+  animation: not-found-float 4.5s ease-in-out infinite;
+}
+
+.not-found-ring {
+  animation: not-found-ring 2.8s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
-  .fade-up {
+  .fade-up,
+  .newsletter-modal-overlay,
+  .newsletter-modal-card,
+  .newsletter-check,
+  .newsletter-check-circle,
+  .newsletter-check-mark,
+  .not-found-float,
+  .not-found-ring {
     animation: none;
+  }
+
+  .newsletter-check-circle,
+  .newsletter-check-mark {
+    stroke-dashoffset: 0;
   }
 
   .reveal-pending {
@@ -145,4 +226,39 @@ font-size: clamp(35px, 10vw, 65px);
   .site-page button {
     transition: none;
   }
+}
+
+/* Loaders (components/ui/Loader.jsx) */
+.nvf-spinner {
+  border-style: solid;
+  animation: nvf-spin 0.8s linear infinite;
+}
+
+@keyframes nvf-spin {
+  to { transform: rotate(360deg); }
+}
+
+.nvf-shimmer {
+  background: linear-gradient(90deg, #eeeeea 0%, #f7f7f3 45%, #eeeeea 100%);
+  background-size: 200% 100%;
+  animation: nvf-shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes nvf-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.nvf-fade-in {
+  animation: nvf-fade-in 180ms ease-out;
+}
+
+@keyframes nvf-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nvf-spinner { animation-duration: 1.6s; }
+  .nvf-shimmer, .nvf-fade-in { animation: none; }
 }

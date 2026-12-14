@@ -1,9 +1,9 @@
 import { ContactPage } from "@/components/sections/contact/ContactPage";
 
 export const pageMeta = {
-  title: "Contact Us | Nalvalam Foundation",
+  title: "Contact Us | Navalam Foundation",
   description:
-    "Contact Nalvalam Foundation about programs, volunteering, partnerships, and donations.",
+    "Contact Navalam Foundation about programs, volunteering, partnerships, and donations.",
 };
 
 export default function ContactRoutePage() {

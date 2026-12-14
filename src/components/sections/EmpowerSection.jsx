@@ -1,57 +1,57 @@
 import { useEffect, useState } from "react";
-import Image from "@/components/next/Image";
+import Image from "@/components/ui/Image";
 import { Section } from "@/components/ui/Section";
 
 const slides = [
   {
-    title: "NGO Planning Health And Hope",
+    title: "Health and Hope",
     lines: [
-      "Supporting Poor Families Through Education, Healthcare, Skills And Social Development",
-      "Creating Opportunities For Youth To Grow, Learn, Lead And Inspire Others",
+      "Supporting low-income families through education, healthcare, skills and social development.",
+      "Creating opportunities for young people to grow, learn, lead and inspire others.",
     ],
     left: {
-      src: "/images/empower-1.jpg",
+      src: "/images/Enpower/health.jpg",
       alt: "Helping the vulnerable",
-      captionTitle: "Hope For Humanity",
-      caption: "Helping People Rise Together For A Better And Brighter Future",
+      captionTitle: "Hope for Humanity",
+      caption: "Helping people rise together for a better and brighter future.",
     },
     right: [
-      { src: "/images/empower-3.jpg", alt: "Children raising hands" },
-      { src: "/images/empower-2.jpg", alt: "Children in classroom" },
+      { src: "/images/Enpower/health-2.jpg", alt: "Children raising hands" },
+      { src: "/images/Enpower/health-1.jpg", alt: "Children in classroom" },
     ],
   },
   {
-    title: "Education For Every Child",
+    title: "Education for Every Child",
     lines: [
       "Learning materials, volunteer teachers, and after-school support for families who need them most.",
       "Creating classrooms where children can grow, learn, and lead with confidence.",
     ],
     left: {
-      src: "/images/empower-2.jpg",
+      src: "/images/Enpower/edu.jpg",
       alt: "Children in a classroom",
       captionTitle: "Education Support",
-      caption: "Quality learning for children who need a fair start",
+      caption: "Quality learning for children who need a fair start.",
     },
     right: [
-      { src: "/images/campaign-2.jpg", alt: "Students learning together" },
-      { src: "/images/empower-1.jpg", alt: "Community care" },
+      { src: "/images/Enpower/edu-1.jpg", alt: "Students learning together" },
+      { src: "/images/Enpower/edu-2.jpg", alt: "Community care" },
     ],
   },
   {
-    title: "Food, Care And Community",
+    title: "Food, Care and Community",
     lines: [
-      "Nutritious meals and local drives that keep families fed with dignity.",
-      "Neighbors and volunteers working together for long-term community health.",
+      "Nutritious meals and local initiatives that help families eat with dignity.",
+      "Neighbours and volunteers working together for long-term community health.",
     ],
     left: {
-      src: "/images/empower-3.jpg",
+      src: "/images/Enpower/Food.jpg",
       alt: "Children raising their hands",
       captionTitle: "Community Care",
-      caption: "Shared effort that brings health and hope closer to home",
+      caption: "Shared effort that brings health and hope closer to home.",
     },
     right: [
-      { src: "/images/campaign-1.jpg", alt: "Community support" },
-      { src: "/images/campaign-3.jpg", alt: "Volunteers at work" },
+      { src: "/images/Enpower/Food-1.jpg", alt: "Community support" },
+      { src: "/images/Enpower/Food-2.jpg", alt: "Volunteers at work" },
     ],
   },
 ];
@@ -74,14 +74,14 @@ export function EmpowerSection() {
     <Section>
       <div className="grid items-end gap-5 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
         <h2 className="section-title">
-          Together We <span className="font-medium text-green">Empower</span>
+          Together, We <span className="font-medium text-green">Empower</span>
           <br />
-          Lives Compassion
+          Lives with Compassion
         </h2>
         <p className="section-copy lg:pb-1">
-          Our mission is to create meaningful change across education,
-          healthcare, and community development initiatives. A trusted
-          non-profit organization committed to empowering lives through ethical,
+          Our mission is to create meaningful change through education,
+          healthcare, and community development. We are a trusted nonprofit
+          organization committed to empowering lives through ethical,
           transparent, community-driven programs.
         </p>
       </div>
@@ -98,7 +98,7 @@ export function EmpowerSection() {
             </h3>
             <p className="mt-1 text-[15px] leading-6 text-text-muted">{slide.left.caption}</p>
           </figcaption>
-          <div className="relative mx-5 mb-5 h-full overflow-hidden rounded-xl sm:h-60 lg:h-96 ">
+          <div className="relative mx-5 mb-5 h-56 overflow-hidden rounded-xl sm:h-64 lg:h-96">
             {slides.map((item, index) => (
               <Image
                 key={item.left.src}
@@ -134,8 +134,8 @@ export function EmpowerSection() {
                 aria-selected={index === active}
                 aria-label={`Show ${item.title}`}
                 onClick={() => setActive(index)}
-                className={`h-1.5 rounded-full transition-all ${
-                  index === active ? "w-6 bg-white" : "w-1.5 bg-white/50 hover:bg-white"
+                className={`h-2.5 rounded-full transition-all ${
+                  index === active ? "w-8 bg-white" : "w-2.5 bg-white/60 hover:bg-white"
                 }`}
               />
             ))}

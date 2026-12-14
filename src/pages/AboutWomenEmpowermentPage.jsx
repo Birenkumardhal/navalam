@@ -1,9 +1,9 @@
 import { WomenEmpowermentPage } from "@/components/sections/programs/WomenEmpowermentPage";
 
 export const pageMeta = {
-  title: "Women Empowerment Initiative | Nalvalam Foundation",
+  title: "Women’s Empowerment | Navalam Foundation",
   description:
-    "The Women Empowerment Initiative supports women with skills, mentoring, and a stronger role in community life.",
+    "Supporting women with skills, confidence, and greater opportunities to participate in community life.",
 };
 
 export default function AboutWomenEmpowermentPage() {

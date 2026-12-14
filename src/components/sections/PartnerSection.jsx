@@ -1,9 +1,9 @@
-// import Image from "@/components/next/Image";
+// import Image from "@/components/ui/Image";
 import { Section } from "@/components/ui/Section";
 
 const partners = [
-  { name: "Corporate partners" },
-  { name: "Government associations" },
+  { name: "Corporate Partners" },
+  { name: "Government Organisations" },
   { name: "NGOs" },
   { name: "Institutions" },
 ];
@@ -20,7 +20,7 @@ function PartnerIcon({ name }) {
     "aria-hidden": true,
   };
 
-  if (name === "Corporate partners") {
+  if (name === "Corporate Partners") {
     return (
       <svg {...common}>
         <path d="M4 20V8l4-2v14" />
@@ -31,7 +31,7 @@ function PartnerIcon({ name }) {
     );
   }
 
-  if (name === "Government associations") {
+  if (name === "Government Organisations") {
     return (
       <svg {...common}>
         <path d="M8 12.5c.8-1.6 2.4-2.5 4-2.5" />
@@ -79,12 +79,12 @@ export function PartnerSection() {
     <Section>
       <div className="rounded-[28px] bg-[#f7f7f7] px-5 py-10 sm:px-8 sm:py-12">
         <h2 className="section-title">
-          Partner <span className="font-medium text-green">& Support</span>
+          Partnerships <span className="font-medium text-green">and Support</span>
         </h2>
         <p className="section-copy mt-4 max-w-xl">
           We work together to uplift communities through compassion, action,
           sustainability, and long-term social impact. Driven by empathy, we
-          support vulnerable communities by inspire hope and dignity.
+          support vulnerable communities by inspiring hope and dignity.
         </p>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:hidden">
@@ -99,12 +99,11 @@ export function PartnerSection() {
               <PartnerPill partner={partners[0]} />
               <PartnerPill partner={partners[1]} />
             </div>
-            <div className="relative mt-0 h-64 overflow-hidden rounded-tl-[92px] sm:h-72 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:h-[400px] flex justify-end">
+            <div className="relative mt-0 h-64 overflow-hidden rounded-tl-[92px] sm:h-72 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:h-[400px] lg:flex lg:justify-end">
               <img
                 src="/images/partner-left.jpg"
                 alt="Children receiving school supplies"
-                
-                className="lg:w-[60%] lg:h-[400px] rounded-tl-[92px] object-cover"
+                className="h-full w-full rounded-tl-[92px] object-cover lg:h-[400px] lg:w-[60%]"
               />
             </div>
             <div className="absolute top-20 left-4 z-20 hidden w-[230px] space-y-3 lg:block">
@@ -113,12 +112,11 @@ export function PartnerSection() {
             </div>
           </div>
 
-          <div className="relative h-72 flex justify-end overflow-hidden rounded-tl-[110px] sm:h-80  lg:h-[500px]">
+          <div className="relative h-72 overflow-hidden rounded-tl-[110px] sm:h-80 lg:flex lg:h-[500px] lg:justify-end">
             <img
               src="/images/partner-right.jpg"
               alt="Woman and child smiling"
-              
-              className="w-[70%] rounded-tl-[110px]"
+              className="h-full w-full rounded-tl-[110px] object-cover lg:w-[70%]"
             />
           </div>
         </div>

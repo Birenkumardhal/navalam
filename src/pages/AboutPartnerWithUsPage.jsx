@@ -1,9 +1,9 @@
 import { PartnerWithUsPage } from "@/components/sections/get-involved/PartnerWithUsPage";
 
 export const pageMeta = {
-  title: "Partner With Us | Nalvalam Foundation",
+  title: "Partner With Us | Navalam Foundation",
   description:
-    "Partner with Nalvalam Foundation through programs, community work, skills, and campaigns.",
+    "Partner with Navalam Foundation through programs, community work, skills, and campaigns.",
 };
 
 export default function AboutPartnerWithUsPage() {

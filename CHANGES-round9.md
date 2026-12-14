@@ -1,0 +1,163 @@
+# Navalam Foundation — round 9 changes (testing sheet 30-11-2026)
+
+## Before you deploy
+- Copy your existing `.env` back into the project root. The zip does not include `.env` or the local database (`data/`, `prisma/dev.db`).
+- Run `npm ci` and then `npm run build`. Start the server with `npm start` as before.
+- On first start, the server runs two one-time database updates. They are recorded in the site settings so they run only once:
+  1. **Cause totals.** The "Raised" figures that were typed in by hand are moved into a new "Gifts received offline" field. The old seeded sample numbers are reset to 0. From now on, "Raised so far" is calculated automatically: verified online gifts plus the offline amount. Demo/test payments are never counted.
+  2. **Cause groups.** The six old causes are merged into five groups, and donations are moved across with them: Education and Child Welfare, Health and Nutrition, Livelihoods and Empowerment, Community Development, and Environmental Sustainability. Old cause links still redirect.
+- Fundraising progress bars are now **hidden by default**. Turn them on for each cause in Admin → Causes when the numbers are verified.
+
+## Fill in from the admin (Admin → Settings)
+These fields are empty on purpose. The site hides each one until it has a value:
+- Legal and compliance: registered name, registration number, PAN, 80G text, payment gateway name.
+- Contact: email, phone, address, city.
+- Social links: Facebook, Instagram, X/Twitter, LinkedIn, YouTube, Pinterest. The footer's social column is hidden while all of these are empty.
+- Bank transfer: account name, account number, IFSC, bank, branch, UPI ID and UPI QR image. The Bank Transfer page shows "Bank details are being verified" until these are filled in. The old hard-coded details were removed because the IFSC code was not valid.
+- Home hero slider: upload images or videos, reorder them and add alt text.
+
+## Admin additions
+- **Posts:** category suggestions, a video (link or upload), video length, and a "Feature on the Impact and News page" option.
+- **Causes:** "Gifts received offline" replaces the typed "Raised" figure. The form also adds a "Show fundraising progress" switch.
+- **Uploads:** now accept MP4/WebM video up to 60 MB.
+
+## Website changes by area
+- **Header:** larger logo. The "Our Causes" mega-menu has four columns. The "Help" dropdown is grouped into Get Involved and Ways to Support. "About Us" now includes Impact and News.
+- **Home:** new hero copy, and the slider is managed from the admin. Section copy follows the sheet. Fake statistics and the growth graph were removed. Campaign cards are labelled "Funding progress". The footer was rebuilt: contact details and social links come from settings, and policy links are at the bottom.
+- **About, Vision, Mission, Leadership:** copy follows the sheet. Our Values cards have the new buttons. Focus areas have "Learn More" buttons. Balaji Selvamani is shown as Founder and Managing Trustee.
+- **Impact and News:** redesigned to match the reference. It has filter tabs (All, Education, Health, Nutrition, Community, Videos), a featured story, inline video, Latest Updates, and a Stay Connected bar.
+- **Our Causes:** five cause groups with programme links and "Donate to This Cause" buttons. Programme pages carry the new copy and "Ways to Support" buttons. Galleries open in a lightbox.
+- **Contact and Get Involved:** contact details come from settings. The Volunteer, Partner With Us, CSR and Future Trustee forms have the requested fields, privacy consent and closing sections.
+- **Donation pages:**
+  - Main page: "Support Navalam Foundation", four ways to give, and transparency status labels in place of the percentages and pie chart.
+  - One-time: ₹500, ₹1,000, ₹2,500 and Custom Amount, with INR shown. Custom amounts are checked (₹10 to ₹10,00,000; the server enforces the same range). Fields are labelled Full Name, Mobile Number and Email Address. You choose a cause, and each payment method (UPI, Card, Net Banking) has its correct icon. Privacy and refund consent, a receipt explanation, and a "Continue to Payment" button were added.
+  - Monthly: "Selected" appears only after a plan is chosen. The form has cause, payment method, and privacy plus recurring-payment consent.
+  - Bank transfer: details come from settings, with Copy buttons and a "Copy Bank Details" button. The page adds a verification warning, a UPI QR note, and the receipt and refund process.
+  - In-kind: the new card text and "Offer Support" buttons. How It Works has 3 steps. The form has the full field list, the handover options, and the notes about waiting for confirmation.
+  - Every donation page shows a "Who you are giving to" panel: registered name, registration number, PAN, 80G, address, phone, email, payment gateway, receipts, and refunds.
+- **Text:** "Nalvalam" is corrected to "Navalam" everywhere, including saved database text. "&" in headings is changed to "and", and "Read More.." to "Read More". The placeholder `ngo.com` email addresses were removed.
+
+## Files changed
+See the list below; paths are relative to the project root.
+- index.html
+- server/seed.js
+- server/src/controllers/contentController.js
+- server/src/models/index.js
+- server/src/permissions.js
+- server/src/routes/api.js
+- server/src/services/payments.js
+- server/src/services/seed.js
+- server/start.js
+- src/admin/AdminApp.jsx
+- src/admin/CausesAdmin.jsx
+- src/admin/DonationsAdmin.jsx
+- src/admin/OfficeAdmin.jsx
+- src/admin/PostsAdmin.jsx
+- src/components/layout/SiteHeader.jsx
+- src/components/layout/SiteNavbar.jsx
+- src/components/sections/BlogsSection.jsx
+- src/components/sections/CampaignsSection.jsx
+- src/components/sections/EmpowerSection.jsx
+- src/components/sections/EmpoweringLivesSection.jsx
+- src/components/sections/Footer.jsx
+- src/components/sections/Hero.jsx
+- src/components/sections/ImprovementSection.jsx
+- src/components/sections/NewsletterSection.jsx
+- src/components/sections/NewsletterThankYouModal.jsx
+- src/components/sections/PartnerSection.jsx
+- src/components/sections/TestimonialsSection.jsx
+- src/components/sections/TrustSection.jsx
+- src/components/sections/about/AboutImpactPhilosophy.jsx
+- src/components/sections/about/AboutMissionVision.jsx
+- src/components/sections/about/AboutStoryHero.jsx
+- src/components/sections/about/AboutValuesSection.jsx
+- src/components/sections/blog/BlogPage.jsx
+- src/components/sections/contact/ContactPage.jsx
+- src/components/sections/donation/BankDetailsCard.jsx
+- src/components/sections/donation/BankDetailsPage.jsx
+- src/components/sections/donation/DemoCheckoutModal.jsx
+- src/components/sections/donation/DonationPage.jsx
+- src/components/sections/donation/InKindSupportPage.jsx
+- src/components/sections/donation/MonthlyGivingPage.jsx
+- src/components/sections/donation/MonthlyPlanCards.jsx
+- src/components/sections/donation/OneTimeDonationPage.jsx
+- src/components/sections/get-involved/BecomeTrusteePage.jsx
+- src/components/sections/get-involved/CsrPage.jsx
+- src/components/sections/get-involved/GetInvolvedPage.jsx
+- src/components/sections/get-involved/InvolvementDetailPage.jsx
+- src/components/sections/get-involved/PartnerWithUsPage.jsx
+- src/components/sections/impact-news/ImpactNewsPage.jsx
+- src/components/sections/impact-news/ImpactNewsSubscription.jsx
+- src/components/sections/impact-news/NewsAnnouncementsPage.jsx
+- src/components/sections/leadership/LeadershipPage.jsx
+- src/components/sections/legal/RefundPolicyPage.jsx
+- src/components/sections/legal/SiteCreditsPage.jsx
+- src/components/sections/legal/TermsConditionsPage.jsx
+- src/components/sections/legal/TermsOfUsePage.jsx
+- src/components/sections/mission/MissionPage.jsx
+- src/components/sections/programs/ChildWelfarePage.jsx
+- src/components/sections/programs/CommunityDevelopmentPage.jsx
+- src/components/sections/programs/CommunitySupportPage.jsx
+- src/components/sections/programs/EducationForAllPage.jsx
+- src/components/sections/programs/EducationSupportPage.jsx
+- src/components/sections/programs/EnvironmentalInitiativesPage.jsx
+- src/components/sections/programs/FoodDistributionDrivePage.jsx
+- src/components/sections/programs/HealthWellnessPage.jsx
+- src/components/sections/programs/HealthcareAssistancePage.jsx
+- src/components/sections/programs/InitiativeDetailPage.jsx
+- src/components/sections/programs/ProgramDetailPage.jsx
+- src/components/sections/programs/ProgramsPage.jsx
+- src/components/sections/programs/SupplyingNutritionPage.jsx
+- src/components/sections/programs/SupportingFarmersPage.jsx
+- src/components/sections/programs/WomenEmpowermentPage.jsx
+- src/components/sections/vision/VisionPage.jsx
+- src/components/sections/volunteer/VolunteerPage.jsx
+- src/components/ui/CountUp.jsx
+- src/pages/AboutBankDetailsPage.jsx
+- src/pages/AboutBecomeTrusteePage.jsx
+- src/pages/AboutChildWelfarePage.jsx
+- src/pages/AboutCommunityDevelopmentPage.jsx
+- src/pages/AboutCommunitySupportPage.jsx
+- src/pages/AboutCsrPage.jsx
+- src/pages/AboutDonationPage.jsx
+- src/pages/AboutEducationForAllPage.jsx
+- src/pages/AboutEducationSupportPage.jsx
+- src/pages/AboutEnvironmentalInitiativesPage.jsx
+- src/pages/AboutFoodDistributionDrivePage.jsx
+- src/pages/AboutGetInvolvedPage.jsx
+- src/pages/AboutHealthWellnessPage.jsx
+- src/pages/AboutHealthcareAssistancePage.jsx
+- src/pages/AboutImpactNewsPage.jsx
+- src/pages/AboutInKindSupportPage.jsx
+- src/pages/AboutLeadershipPage.jsx
+- src/pages/AboutMissionPage.jsx
+- src/pages/AboutMonthlyGivingPage.jsx
+- src/pages/AboutNewsAnnouncementsPage.jsx
+- src/pages/AboutOneTimeDonationPage.jsx
+- src/pages/AboutPage.jsx
+- src/pages/AboutPartnerWithUsPage.jsx
+- src/pages/AboutProgramsPage.jsx
+- src/pages/AboutSupplyingNutritionPage.jsx
+- src/pages/AboutSupportingFarmersPage.jsx
+- src/pages/AboutVisionPage.jsx
+- src/pages/AboutVolunteerPage.jsx
+- src/pages/AboutWomenEmpowermentPage.jsx
+- src/pages/BlogArticlePage.jsx
+- src/pages/BlogRoutePage.jsx
+- src/pages/CauseDetailPage.jsx
+- src/pages/ContactRoutePage.jsx
+- src/pages/DonationThankYouPage.jsx
+- src/pages/Home.jsx
+- src/pages/NotFoundPage.jsx
+- src/pages/PrivacyPolicyTermsPage.jsx
+- src/pages/RefundPolicyRoutePage.jsx
+- src/pages/SiteCreditsRoutePage.jsx
+- src/pages/TermsOfUseRoutePage.jsx
+- src/services/payments.js
+- server/src/services/causes.js
+- src/components/sections/donation/DonationFormParts.jsx
+- src/components/sections/donation/DonationTrustPanel.jsx
+- src/components/ui/Lightbox.jsx
+- src/components/ui/VideoEmbed.jsx
+- src/lib/causeGroups.js
+- src/lib/siteSettings.js

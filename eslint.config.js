@@ -5,7 +5,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 
 export default [
-  { ignores: ["dist", "node_modules", ".next", "data", "public/uploads"] },
+  { ignores: ["dist", "node_modules", "server", "prisma"] },
   {
     files: ["**/*.{js,jsx}"],
     languageOptions: {
@@ -32,18 +32,6 @@ export default [
       "react-refresh/only-export-components": "off",
       "react/prop-types": "off",
       "react/no-unescaped-entities": "off",
-    },
-  },
-  {
-    files: ["server/**/*.js", "vite.config.js"],
-    languageOptions: {
-      ecmaVersion: 2022,
-      globals: globals.node,
-      parserOptions: { sourceType: "module" },
-    },
-    rules: {
-      ...js.configs.recommended.rules,
-      "no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
     },
   },
 ];

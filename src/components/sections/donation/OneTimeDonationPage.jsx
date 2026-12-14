@@ -1,82 +1,103 @@
-import Image from "@/components/next/Image";
-import Link from "@/components/next/Link";
-import { NewsletterSection } from "@/components/sections/NewsletterSection";
 import { useState } from "react";
-import { AssetImage } from "@/components/ui/AssetImage";
-import { DemoPaymentModal } from "@/components/sections/donation/DemoPaymentModal";
-const amounts = ["500", "1000", "2500", "Custom"];
-const paymentMethods = ["UPI", "Card", "Net banking"];
-const impactDescription =
-  "We work together to uplift communities through compassion, action.";
+import { ButtonSpinner } from "@/components/ui/Loader";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { FaBullseye, FaHandHoldingHeart, FaReceipt } from "react-icons/fa6";
+import Image from "@/components/ui/Image";
+import Link from "@/components/ui/Link";
+import { NewsletterSection } from "@/components/sections/NewsletterSection";
+import { startDonation } from "@/services/payments";
+import { DonationTrustPanel } from "./DonationTrustPanel";
+import {
+  CauseSelect,
+  DonationConsent,
+  DonationImpactCard,
+  DonorField,
+  MAX_AMOUNT,
+  MIN_AMOUNT,
+  PaymentMethodPicker,
+  ReceiptNote,
+  amountError,
+  formatInr,
+  inputClass,
+  labelClass,
+} from "./DonationFormParts";
+
+const PRESET_AMOUNTS = [500, 1000, 2500];
+const CUSTOM = "custom";
+
+const impactItems = [
+  {
+    title: "Practical Support",
+    description: "A one-time gift can help with immediate needs such as meals, school materials, health support, or community assistance.",
+    icon: <FaHandHoldingHeart />,
+  },
+  {
+    title: "Choose Where to Give",
+    description: "Choose a cause or support the General Fund, which allows the Foundation to direct resources where they are most needed.",
+    icon: <FaBullseye />,
+  },
+  {
+    title: "Clear Records",
+    description: "Request an acknowledgement and updates about how donations are managed.",
+    icon: <FaReceipt />,
+  },
+];
+
 function AmountTile({ label, selected, onSelect }) {
   return (
     <button
       type="button"
       onClick={onSelect}
-      className={`flex h-[60px] w-auto items-center justify-center rounded-[7.5px] font-[family-name:var(--font-poppins)] text-[20px] text-black ${
-        selected ? "border-2 border-green bg-white" : "bg-[#d9d9d9]"
+      aria-pressed={selected}
+      className={`flex h-[60px] w-full cursor-pointer items-center justify-center rounded-[10px] border-2 font-[family-name:var(--font-poppins)] text-[19px] text-black transition ${
+        selected ? "border-green bg-white shadow-[0_4px_14px_rgba(128,178,48,0.2)]" : "border-transparent bg-[#e4e4e4] hover:border-green/50"
       }`}
     >
-      {label === "Custom" ? label : `₹${label}`}
+      {label}
     </button>
   );
 }
-function FormField({ label, placeholder, className = "", value, onChange, error, type = "text" }) {
-  return (
-    <div className={className}>
-      <label className="font-[family-name:var(--font-outfit)] text-[14px] leading-[29px] tracking-[-0.235px] text-black">
-        {label}
-      </label>
-      <input
-        type={type}
-        value={value}
-        onChange={onChange}
-        placeholder={placeholder}
-        className="mt-1 h-[50px] w-full rounded-[10px] border border-[#c2c2c2] px-[23px] font-[family-name:var(--font-inter)] text-[14px] leading-[21px] tracking-[-0.71px] text-[#232222] placeholder:text-[#9e9e9e] focus:outline-none focus:ring-1 focus:ring-green"
-      />
-      {error && <p className="mt-1 text-[13px] text-red-600">{error}</p>}
-    </div>
-  );
-}
-function ImpactCard() {
-  return (
-    <article className="flex justify-center items-center gap-4 h-auto w-full max-w-[396px]  rounded-[20px] bg-white px-8 pb-8 pt-10 shadow-[0px_4px_12px_0px_rgba(0,0,0,0.1)]">
-      <Image
-        src="/images/one-time-donation/impact-icon-only.png"
-        alt=""
-        width={98}
-        height={98}
-        className="h-[60px] w-[60px] object-contain"
-      />
-      <div>
-      <h3 className="mt-4 font-[family-name:var(--font-poppins)] text-[22px] leading-[1.2] text-black">
-        Immediate impact
-      </h3>
-      <p className="mt-2 max-w-[236px] font-[family-name:var(--font-poppins)] text-[15px] font-light leading-[20px] text-[#a8a8a8]">
-        {impactDescription}
-      </p>
-      </div>
-    </article>
-  );
-}
-export function OneTimeDonationPage() {
-  const [selected, setSelected] = useState("500");
-  const [custom, setCustom] = useState("");
-  const [donor, setDonor] = useState({ name: "", mobile: "", email: "" });
-  const [errors, setErrors] = useState({});
-  const [payOpen, setPayOpen] = useState(false);
-  const amount = selected === "Custom" ? custom : selected;
-  const setField = (key) => (e) => setDonor((p) => ({ ...p, [key]: e.target.value }));
 
-  const proceed = () => {
-    const e = {};
-    if (!amount || Number(amount) < 1) e.amount = "Enter a valid amount";
-    if (!donor.name.trim()) e.name = "Name is required";
-    if (!/^[6-9]\d{9}$/.test(donor.mobile)) e.mobile = "Enter a valid 10-digit mobile number";
-    if (!/^\S+@\S+\.\S+$/.test(donor.email)) e.email = "Enter a valid email";
-    setErrors(e);
-    if (!Object.keys(e).length) setPayOpen(true);
-  };
+export function OneTimeDonationPage() {
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const [amountChoice, setAmountChoice] = useState(500);
+  const [customAmount, setCustomAmount] = useState("");
+  const [method, setMethod] = useState("UPI");
+  const [causeSlug, setCauseSlug] = useState(() => params.get("cause") || "");
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
+
+  const amount = amountChoice === CUSTOM ? Number(customAmount) : amountChoice;
+  const customError = amountChoice === CUSTOM && customAmount !== "" ? amountError(amount) : "";
+  const amountReady = (amountChoice !== CUSTOM || customAmount !== "") && !amountError(amount);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const problem = amountChoice === CUSTOM && customAmount === "" ? "Enter a custom amount." : amountError(amount);
+    if (problem) {
+      setError(problem);
+      return;
+    }
+    const form = new FormData(event.currentTarget);
+    setError("");
+    setPending(true);
+    try {
+      const id = await startDonation({
+        donorName: String(form.get("name") || "").trim(),
+        email: String(form.get("email") || "").trim(),
+        phone: String(form.get("phone") || "").trim(),
+        amount,
+        type: "one-time",
+        method,
+        causeSlug: causeSlug || undefined,
+      });
+      navigate(`/donate/thank-you?id=${id}`);
+    } catch (err) {
+      setPending(false);
+      if (!err.dismissed) setError(err.message);
+    }
+  }
 
   return (
     <main className="overflow-x-hidden bg-[#fafafa]">
@@ -86,19 +107,12 @@ export function OneTimeDonationPage() {
             <h1 className="font-[family-name:var(--font-poppins)] text-[32px] font-medium leading-[1.1] text-black lg:text-[60px] lg:leading-[61px]">
               One-Time Donation
             </h1>
-            <p className="mt-4 font-[family-name:var(--font-poppins)] text-[20px] font-light leading-[30px] text-black lg:text-[15px]">
-              Your one-time contribution can change a life today Your one-time
-              contribution can change a life today Your one-time contribution
-              can change a life today Your one-time contribution can change a
-              life today Your one-time contribution can change a life today Your
-              one-time contribution can change a life today Your one-time
-              contribution can change a life today Your one-time contribution
-              can change a life today Your one-time contribution can change a
-              life today.
+            <p className="mt-4 font-[family-name:var(--font-poppins)] text-[17px] font-light leading-[28px] text-black lg:text-[18px]">
+              Make a one-time donation to support Navalam Foundation’s work in education, healthcare, nutrition, livelihoods, and community development. Choose a cause, enter your amount, and select your preferred payment method.
             </p>
             <Link
               href="#donation-form"
-              className="mt-8 inline-flex h-[40px] w-[150px] items-center justify-center rounded-full gradient-orange font-[family-name:var(--font-lato)] text-[20px] text-white shadow-[0px_6px_17px_0px_rgba(120,80,20,0)] lg:h-[50px] lg:text-[15px]"
+              className="mt-6 gradient-orange inline-flex h-11 items-center justify-center rounded-full px-8 font-[family-name:var(--font-lato)] text-base text-white"
             >
               Donate Now
             </Link>
@@ -106,105 +120,104 @@ export function OneTimeDonationPage() {
 
           <div className="relative mx-auto h-[311px] w-full max-w-[448px] sm:h-[425px]">
             <div className="absolute right-0 top-0 h-[311px] w-full max-w-[390px] overflow-hidden rounded-t-[151px] sm:h-[425px] sm:rounded-t-[200px]">
-              <Image
-                src="/images/one-time-donation/hero-large.png"
-                alt="Hands holding soil with coins and a sprout"
-                fill
-                className="object-cover"
-                sizes="488px"
-                priority
-              />
+              <Image src="/images/one-time-donation/hero-large.png" alt="Hands holding soil with coins and a sprout" fill className="object-cover" sizes="488px" priority />
             </div>
             <div className="absolute bottom-0 left-0 z-10 h-[185px] w-[168px] overflow-hidden rounded-t-[118px] shadow-[0px_4px_10px_0px_rgba(0,0,0,0.25)] sm:h-[274px] sm:w-[233px] sm:rounded-t-[200px]">
-              <Image
-                src="/images/one-time-donation/hero-small.png"
-                alt="Hands exchanging coins for donation"
-                fill
-                className="object-cover"
-                sizes="291px"
-              />
+              <Image src="/images/one-time-donation/hero-small.png" alt="Hands exchanging coins for a donation" fill className="object-cover" sizes="291px" />
             </div>
           </div>
         </div>
       </section>
 
-      <section
-        id="donation-form"
-        className="mx-auto max-w-[1400px] px-[27px] py-16 lg:px-[50px] lg:py-[84px]"
-      >
+      <section id="donation-form" className="mx-auto max-w-[1400px] scroll-mt-28 px-[27px] py-16 lg:px-[50px] lg:py-[84px]">
         <h2 className="text-center font-[family-name:var(--font-poppins)] text-[34px] leading-[1.1] lg:text-[45px] lg:leading-[61px]">
           <span className="text-green">Donation </span>
           <span className="text-black">Amount</span>
         </h2>
+        <p className="mt-2 text-center font-[family-name:var(--font-inter)] text-[14px] text-[#5f5f5f]">
+          All amounts are in Indian Rupees (INR).
+        </p>
 
-        <div className="mt-12 grid grid-cols-2 justify-center gap-5 lg:mt-[65px] lg:grid-cols-4 lg:gap-x-5">
-          {amounts.map((label) => (
-            <AmountTile key={label} label={label} selected={selected === label} onSelect={() => setSelected(label)} />
-          ))}
-        </div>
-
-        {selected === "Custom" && (
-          <div className="mx-auto mt-6 max-w-[320px]">
-            <FormField label="Custom amount (₹)" placeholder="Enter amount" value={custom}
-              onChange={(e) => setCustom(e.target.value.replace(/\D/g, ""))} />
-          </div>
-        )}
-        {errors.amount && <p className="mt-3 text-center text-[13px] text-red-600">{errors.amount}</p>}
-
-        <form className="mt-12 space-y-[30px] lg:mt-[71px]" onSubmit={(e) => e.preventDefault()}>
-          <div className="grid gap-[30px] lg:grid-cols-2">
-            <FormField label="Name" placeholder="Enter name" value={donor.name} onChange={setField("name")} error={errors.name} />
-            <FormField label="Mobile number" placeholder="Enter mobile no" value={donor.mobile} onChange={setField("mobile")} error={errors.mobile} />
-          </div>
-          <FormField label="Email" placeholder="Enter Email" type="email" value={donor.email} onChange={setField("email")} error={errors.email} />
-        </form>
-
-        <div className="mx-auto mt-12 flex h-[111px] w-full max-w-[1301px] flex-wrap items-center justify-center gap-8 rounded-[10px] bg-[#e4e4e4] px-6 sm:justify-around lg:mt-[71px]">
-          {paymentMethods.map((method) => (
-            <div key={method} className="flex items-center gap-3">
-              <div className="relative flex h-12 w-12 items-center justify-center rounded-[24px] bg-[#f7f7f7]">
-                <AssetImage
-                  src="/images/one-time-donation/payment-logo.svg"
-                  alt=""
-                  width={32}
-                  height={20}
-                  className="h-5 w-8 object-contain"
-                />
+        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+          <form className="space-y-[26px]" onSubmit={handleSubmit}>
+            <fieldset>
+              <legend className="sr-only">Choose an amount</legend>
+              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {PRESET_AMOUNTS.map((value) => (
+                  <AmountTile key={value} label={formatInr(value)} selected={amountChoice === value} onSelect={() => setAmountChoice(value)} />
+                ))}
+                <AmountTile label="Custom Amount" selected={amountChoice === CUSTOM} onSelect={() => setAmountChoice(CUSTOM)} />
               </div>
-              <span className="font-[family-name:var(--font-poppins)] text-[20px] text-black sm:text-[27px]">
-                {method}
-              </span>
-            </div>
-          ))}
-        </div>
+            </fieldset>
 
-        <div className="mt-12 flex justify-center lg:mt-[71px]">
-          <button
-            type="button"
-            onClick={proceed}
-            className="inline-flex h-[40px] w-full max-w-[200px] items-center justify-center rounded-full gradient-orange font-[family-name:var(--font-lato)] text-[20px] text-white shadow-[0px_6px_17px_0px_rgba(120,80,20,0)] lg:h-[50px] lg:text-[15px]"
-          >
-            Proceed to Donate
-          </button>
-          {/* <Link
-            href="#donation-form"
-            className="mt-8 inline-flex h-[40px] w-[150px] items-center justify-center rounded-full gradient-orange font-[family-name:var(--font-lato)] text-[20px] text-white shadow-[0px_6px_17px_0px_rgba(120,80,20,0)] lg:h-[50px] lg:text-[15px]"
-          >
-            Donate Now
-          </Link> */}
+            {amountChoice === CUSTOM ? (
+              <div className="max-w-sm">
+                <label htmlFor="custom-amount" className={labelClass}>Custom Amount (INR)</label>
+                <div className="relative">
+                  <span className="pointer-events-none absolute left-[18px] top-1/2 mt-0.5 -translate-y-1/2 text-[15px] text-[#232222]" aria-hidden>₹</span>
+                  <input
+                    id="custom-amount"
+                    required
+                    inputMode="numeric"
+                    value={customAmount}
+                    onChange={(event) => setCustomAmount(event.target.value.replace(/[^\d]/g, "").slice(0, 8))}
+                    placeholder="Enter amount"
+                    aria-invalid={Boolean(customError)}
+                    aria-describedby="custom-amount-help"
+                    className={`${inputClass} pl-9`}
+                  />
+                </div>
+                <p id="custom-amount-help" className={`mt-1 text-xs ${customError ? "text-orange" : "text-[#6b6b6b]"}`}>
+                  {customError || `Between ${formatInr(MIN_AMOUNT)} and ${formatInr(MAX_AMOUNT)}, in whole rupees.`}
+                </p>
+              </div>
+            ) : null}
+
+            <div className="grid gap-[24px] lg:grid-cols-2">
+              <DonorField label="Full Name" name="name" placeholder="Enter your full name" autoComplete="name" />
+              <DonorField label="Mobile Number" name="phone" type="tel" placeholder="Enter your mobile number" autoComplete="tel" />
+            </div>
+            <DonorField label="Email Address" name="email" type="email" placeholder="Enter your email address" autoComplete="email" />
+            <CauseSelect value={causeSlug} onChange={setCauseSlug} />
+            <PaymentMethodPicker value={method} onChange={setMethod} />
+            <DonationConsent />
+            <ReceiptNote />
+
+            {error ? <p className="text-center text-sm text-orange" role="alert">{error}</p> : null}
+
+            <div className="flex flex-col items-center gap-2">
+              <button
+                type="submit"
+                disabled={pending}
+                className="gradient-orange inline-flex h-12 cursor-pointer items-center justify-center rounded-full px-10 font-[family-name:var(--font-lato)] text-base text-white disabled:opacity-60"
+              >
+                {pending ? <ButtonSpinner>Opening payment…</ButtonSpinner> : `Continue to Payment${amountReady ? ` · ${formatInr(amount)}` : ""}`}
+              </button>
+              <p className="text-xs text-[#6b6b6b]">You will confirm the payment in a secure payment window.</p>
+            </div>
+          </form>
+
+          <DonationTrustPanel compact />
         </div>
       </section>
 
       <section className="bg-[#f1f1f1] py-16 lg:py-[84px]">
-        <div className="mx-auto grid max-w-[1400px] justify-center gap-8 px-[27px] md:grid-cols-2 xl:grid-cols-3 xl:gap-x-[43px] lg:px-[50px]">
-          {Array.from({ length: 3 }).map((_, index) => (
-            <ImpactCard key={index} />
-          ))}
+        <div className="mx-auto max-w-[1400px] px-[27px] lg:px-[50px]">
+          <h2 className="text-center font-[family-name:var(--font-poppins)] text-[32px] leading-[1.15] text-black lg:text-[42px]">
+            How Your <span className="text-green">Donation Helps</span>
+          </h2>
+          <p className="mx-auto mt-3 max-w-[760px] text-center font-[family-name:var(--font-poppins)] text-[16px] font-light leading-[26px] text-[#3f3f3f]">
+            Your donation can help us develop support for education, healthcare, nutrition, and community development.
+          </p>
+          <div className="mt-10 grid justify-items-center gap-8 md:grid-cols-2 xl:grid-cols-3">
+            {impactItems.map((item) => (
+              <DonationImpactCard key={item.title} {...item} />
+            ))}
+          </div>
         </div>
       </section>
 
       <NewsletterSection />
-      <DemoPaymentModal open={payOpen} onClose={() => setPayOpen(false)} amount={amount} donor={donor} frequency="One-time" />
     </main>
   );
 }

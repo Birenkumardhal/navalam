@@ -1,44 +1,38 @@
-import Image from "@/components/next/Image";
+import Image from "@/components/ui/Image";
 import { AboutContainer } from "@/components/sections/about/AboutContainer";
-// import { Section } from "@/components/ui/Section";
-const stats = [
-    { value: "2500+", label: "Our Explores" },
-    { value: "2500+", label: "Our Explores" },
-    { value: "2500+", label: "Our Explores" },
-];
+const highlights = ["Education Support", "Community Care", "Growing with Purpose"];
 export function AboutStoryHero() {
     return (<section className="relative  lg:min-h-[600px] lg:pb-0">
       <AboutContainer className="">
         {/* <Section className=""> */}
           <p className=" font-[family-name:var(--font-poppins)] text-[20px] italic font-bold leading-none text-text-body ">
             <span className="font-light">Our </span>
-            <span className="text-green">Story-</span>
+            <span className="text-green">Story</span>
           </p>
 
           <h1 className="mt-5 max-w-[922px] font-[family-name:var(--font-poppins)] text-[29px] font-light leading-[44px] text-foreground  lg:text-[45px]">
             Together We{" "}
             <span className="font-semibold text-green">Empower</span>
             <br />
-            Lives <span className="font-normal">Compassion</span>
+            Lives <span className="font-normal">with Care</span>
           </h1>
 
           <h4 className="mt-6 max-auto font-[family-name:var(--font-poppins)] text-[24px] font-light leading-[26px] text-foreground lg:mt-4 lg:text-[24px]">
-            communities thrive when empathy, action
+            Care that stays close to home
           </h4>
 
           <p className="mt-5 max-w-[526px] font-[family-name:var(--font-poppins)] text-[15px] font-light leading-[20px] text-text-light">
-            We work together to uplift communities through compassion, action,
-            sustainability, and long-term social impact. Driven by empathy, we
-            support vulnerable communities by inspire hope and dignity.
+            Navalam Foundation began with a simple promise: families should not
+            have to face hunger, illness, or limited access to education alone.
+            We work with neighbours and volunteers to provide support in
+            education, healthcare, food security, and community
+            development—support that continues beyond a single visit.
           </p>
 
-          <div className="mt-8 flex flex-wrap justify-start  gap-3">
-            {stats.map((stat, i) => (<div key={i} className="flex min-h-[72px] w-[168px] max-w-full flex-col justify-center  rounded-[8px] bg-[rgba(235,235,235,0.5)] px-4 py-4">
-                <p className="font-[family-name:var(--font-poppins)] text-[26px] font-semibold leading-none text-orange">
-                  {stat.value}
-                </p>
-                <p className="mt-1 font-[family-name:var(--font-poppins)] text-[14px] font-medium leading-5 text-orange">
-                  {stat.label}
+          <div className="mt-8 flex flex-wrap justify-center lg:justify-start gap-3">
+            {highlights.map((label) => (<div key={label} className="flex min-h-[72px] w-[168px] max-w-full items-center justify-center rounded-[8px] bg-[rgba(235,235,235,0.5)] px-4 py-4 text-center lg:justify-start lg:text-left">
+                <p className="font-[family-name:var(--font-poppins)] text-[16px] font-semibold leading-6 text-orange">
+                  {label}
                 </p>
               </div>))}
           </div>

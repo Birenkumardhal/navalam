@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 
+// Starts at the final value so screenshots, crawlers, and users who never scroll
+// never see a 0. When the element scrolls into view it counts up once.
 export function useCountUp(value, start) {
-  const [current, setCurrent] = useState(0);
+  const [current, setCurrent] = useState(value);
 
   useEffect(() => {
     if (!start) return undefined;

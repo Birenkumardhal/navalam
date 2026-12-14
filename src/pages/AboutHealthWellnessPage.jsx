@@ -1,9 +1,9 @@
 import { HealthWellnessPage } from "@/components/sections/programs/HealthWellnessPage";
 
 export const pageMeta = {
-  title: "Health & Wellness | Nalvalam Foundation",
+  title: "Health and Wellness | Navalam Foundation",
   description:
-    "Learn how Nalvalam Foundation supports community health through camps, preventive care, and wellness awareness.",
+    "Supporting families through accessible healthcare, preventive guidance, nutrition, and everyday wellness support.",
 };
 
 export default function AboutHealthWellnessPage() {

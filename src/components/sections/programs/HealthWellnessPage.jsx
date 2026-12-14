@@ -1,27 +1,55 @@
 import { ProgramDetailPage } from "@/components/sections/programs/ProgramDetailPage";
+import {
+  FaUserGroup,
+  FaStethoscope,
+  FaBaby,
+  FaHeartPulse,
+} from "react-icons/fa6";
 
-const care =
-  "Serving Society By Improving Lives Through Kindness, Care,";
 
 export function HealthWellnessPage() {
   return (
     <ProgramDetailPage
       titleLead="Health"
-      titleRest="& Wellness"
-      subtitle="Caring for families through accessible health camps, guidance, and everyday wellness support."
+      titleRest="and Wellness"
+      subtitle="Supporting families through accessible healthcare, preventive guidance, nutrition, and everyday wellness support."
       heroImage="/images/programs/health-wellness.png"
       detailLead="Health"
-      detailRest="& Wellness"
+      detailRest="and Wellness"
       detailIntro="Good health gives every family the strength to learn, work, and thrive."
-      detailBody="Nalvalam Foundation organizes community health camps that offer basic check-ups, health education, and referrals for families who cannot easily reach a clinic. Working with medical partners and trained volunteers, we help people recognize common illnesses, understand hygiene, and care for mothers and children. The program treats prevention as seriously as treatment, so communities can stay well and continue school, work, and daily life with dignity."
+      detailBody="Health and Wellness is our focus on preventive care. We aim to provide basic health check-ups, hygiene education, and guidance for mothers and children, helping families recognise health concerns early. When someone needs medicine, a diagnostic test, or a clinic visit, we aim to connect them with appropriate healthcare assistance."
       detailImage="/images/blog/card-4.png"
       detailAlt="Community members receiving health support"
-      objectives={[
-        { title: "Community health camps", description: care },
-        { title: "Preventive care guidance", description: care },
-        { title: "Maternal and child health", description: care },
-        { title: "Wellness awareness", description: care },
-      ]}
+detailSuffix="Details"
+ctaLabel="Donate to Health and Wellness"
+ctaHref="/donate/one-time?cause=health-nutrition"
+objectivesTitle="What We Do"
+objectives={[
+  {
+    title: "Community Health Camps",
+    description:
+      "We aim to bring basic health check-ups closer to home, reducing the need for families to travel for initial guidance.",
+    icon: <FaUserGroup />,
+  },
+  {
+    title: "Preventive Care Guidance",
+    description:
+      "We share practical guidance on hygiene, common illnesses, and when to seek medical care.",
+    icon: <FaStethoscope />,
+  },
+  {
+    title: "Maternal and Child Health",
+    description:
+      "We focus on the health needs of mothers and children who may face barriers to timely care.",
+    icon: <FaBaby />,
+  },
+  {
+    title: "Health Awareness",
+    description:
+      "We promote simple health practices that help families make informed decisions and seek care early.",
+    icon: <FaHeartPulse />,
+  },
+]}
       gallery={[
         { src: "/images/programs/health-wellness.png", alt: "Health and wellness outreach" },
         { src: "/images/blog/card-4.png", alt: "Healthcare assistance in the community" },

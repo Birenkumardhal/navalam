@@ -1,13 +1,15 @@
-import Image from "@/components/next/Image";
-import Link from "@/components/next/Link";
+import Image from "@/components/ui/Image";
+import Link from "@/components/ui/Link";
 import { NewsletterSection } from "@/components/sections/NewsletterSection";
 const paragraphOne =
-  "At Nalvalam Foundation, we are committed to addressing hunger and food insecurity among underprivileged communities. Our food distribution drive focuses on delivering nutritious and essential food supplies to families who struggle to meet their daily needs. Through this initiative, we aim to ensure dignity, care, and nourishment for every individual we serve.At Nalvalam Foundation, we are committed to addressing hunger and food insecurity among .";
+  "This month Navalam Foundation expanded its nutritious food support for families whose children were missing meals on school days. Volunteers packed fresh and dry food with local partners and delivered it to households already known to the nutrition team, so the extra supply reached children who needed it rather than starting a new list from scratch.";
 const paragraphTwo =
-  "Millions of families continue to face food shortages due to economic challenges, natural disasters, and lack of resources. This program is designed to support vulnerable households by providing timely food assistance, reducing hunger, and promoting better health and well-being within communities.";
+  "A missed meal shows up later as fatigue in class and worry at home. Adding food to families already in the program keeps the help continuous. It also tells neighbors that the foundation follows through on the nutrition work it has already promised.";
 const impactParagraph =
-  "This initiative has positively impacted numerous families by providing consistent access to food. Beyond meeting immediate needs, our efforts help communities feel supported and empowered. The smiles, gratitude, and improved well-being of families motivate us to continue expanding this program.";
-function DonateButton({ href = "/about/donate/one-time", className = "" }) {
+  "Parents reported more regular meals during the drive, and teachers in partner areas noted children arriving with more energy. The announcement is a progress note, not a new program: the same nutrition work, carried further this month.";
+const followUp =
+  "Next, the team will keep the extra food with the same households for the rest of the month and note which children still miss meals. Families who need a full ration kit, rather than school-day food, will be referred to the Food Distribution Drive.";
+function DonateButton({ href = "/donate/one-time", className = "" }) {
   return (
     <Link
       href={href}
@@ -25,7 +27,7 @@ export function NewsAnnouncementsPage() {
   style={{
     backgroundImage: `
       linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-      url('/images/news-announcements/hero.png')
+      url('/images/news-announcements/hero.webp')
     `,
   }}
 >
@@ -33,11 +35,11 @@ export function NewsAnnouncementsPage() {
     <div className="relative mx-auto flex h-[311px] max-w-[1400px] flex-col items-center justify-center overflow-hidden px-6 text-center text-white lg:h-[450px]">
       <h1 className="max-w-[939px] font-[family-name:var(--font-poppins)] text-[34px] leading-[1.1] lg:text-[60px] lg:leading-[44px]">
         <span className="font-medium">News</span>
-        <span className="font-light"> & announcements</span>
+        <span className="font-light"> and announcements</span>
       </h1>
 
       <p className="mt-4 max-w-[594px] font-[family-name:var(--font-poppins)] text-[18px] font-light leading-[20px] lg:mt-6 lg:text-[15px]">
-        Nourishing young lives for healthy growth and brighter futures.
+        A field update on this month's nutritious food support for families.
       </p>
 
       <DonateButton className="mt-8" />
@@ -49,7 +51,7 @@ export function NewsAnnouncementsPage() {
           <div className="grid items-center gap-10 lg:grid-cols-[510px_1fr] lg:gap-x-[65px]">
             <div className="relative mx-auto h-[266px] w-full max-w-[510px] overflow-hidden rounded-[21px] lg:mx-0 lg:h-[423px]">
               <Image
-                src="/images/news-announcements/food-distribution.png"
+                src="/images/news-announcements/food-distribution.webp"
                 alt="Volunteers packing food donation boxes"
                 fill
                 className="object-cover object-[20%_center]"
@@ -85,14 +87,13 @@ export function NewsAnnouncementsPage() {
           <div className="grid items-start gap-10 lg:grid-cols-[1fr_510px] lg:gap-x-[65px]">
             <div className="order-2 lg:order-1">
               <h2 className="font-[family-name:var(--font-poppins)] text-[26px] font-light leading-[1.2] text-[#232222] lg:text-[45px] lg:leading-[45px]">
-                <span>How the </span>
+                <span>What Happens </span>
                 <span className="font-medium text-green">
-                  Distribution Process
+                  Next
                 </span>
-                <span> Works</span>
               </h2>
               <p className="mt-5 font-[family-name:var(--font-poppins)] text-[16px] font-light leading-[28px] text-[#3d3d3d] text-justify lg:text-[15px]">
-                {paragraphOne}
+                {followUp}
               </p>{" "}
               <div className="mt-5">
                 <h3 className="font-[family-name:var(--font-poppins)] text-[25px] font-medium leading-[1.2] text-[#514c4c] lg:text-[24px] lg:leading-[61px]">
@@ -107,7 +108,7 @@ export function NewsAnnouncementsPage() {
 
             <div className="relative order-1 mx-auto h-[266px] w-full max-w-[510px] overflow-hidden rounded-[21px] lg:order-2 lg:mx-0 lg:h-[450px]">
               <Image
-                src="/images/news-announcements/community-child.png"
+                src="/images/news-announcements/community-child.webp"
                 alt="Smiling child supported by food distribution"
                 fill
                 className="object-cover"
@@ -121,7 +122,7 @@ export function NewsAnnouncementsPage() {
       <section className="relative">
         <div className="relative mx-auto h-[311px] max-w-[1400px] overflow-hidden lg:h-[461px]">
           <Image
-            src="/images/news-announcements/cta-banner.png"
+            src="/images/news-announcements/cta-banner.webp"
             alt="Newspaper collage background"
             fill
             className="object-cover"

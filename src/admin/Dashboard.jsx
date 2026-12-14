@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, inr } from "@/lib/api";
 import { useCountUp } from "@/components/ui/CountUp";
+import { useAdmin } from "@/admin/context";
 import { LoadingBlock, StatusPill } from "@/admin/ui";
 
 function StatCard({ label, value, hint, href, delay, money }) {
@@ -49,8 +50,8 @@ function GiftChart({ donations }) {
 
   return (
     <section className="rounded-3xl border border-black/5 bg-white p-5 shadow-[0_12px_32px_rgba(20,32,23,0.04)] sm:p-6">
-      <div className="flex items-start justify-between gap-3">
-        <div>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
           <h2 className="font-[family-name:var(--font-poppins)] text-lg text-[#142017]">Gifts received</h2>
           <p className="mt-1 text-sm text-[#667085]">Verified gifts across the last six months.</p>
         </div>
@@ -136,6 +137,8 @@ function CauseProgress({ causes }) {
 }
 
 export function Dashboard() {
+  const { user } = useAdmin();
+  const superAdmin = user.role === "super_admin";
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
 
@@ -165,12 +168,14 @@ export function Dashboard() {
 
   return (
     <div>
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#80b230]">Overview</p>
-        <h1 className="font-[family-name:var(--font-poppins)] text-[1.75rem] text-[#142017] sm:text-3xl">Dashboard</h1>
-        <p className="mt-1 text-sm text-[#667085]">Stories, enquiries, causes, and gifts in one place.</p>
-      </div>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {superAdmin ? (
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[["/admin/settings", "Website settings"], ["/admin/team", "Team access"], ["/admin/audit", "Audit history"]].map(([href, label]) => (
+            <Link key={href} to={href} className="rounded-2xl border border-black/5 bg-white px-4 py-3 text-sm font-medium text-[#142017] shadow-[0_8px_24px_rgba(20,32,23,0.04)] transition hover:-translate-y-0.5 hover:border-[#80b230]">{label}</Link>
+          ))}
+        </div>
+      ) : null}
+      <div className={`${superAdmin ? "mt-6" : ""} grid gap-4 sm:grid-cols-2 xl:grid-cols-4`}>
         {cards.map(([label, value, hint, href, money], index) => (
           <StatCard key={label} label={label} value={value} hint={hint} href={href} money={money} delay={index * 60} />
         ))}

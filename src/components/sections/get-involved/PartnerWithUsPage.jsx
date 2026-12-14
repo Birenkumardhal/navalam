@@ -1,43 +1,61 @@
 import { InvolvementDetailPage } from "@/components/sections/get-involved/InvolvementDetailPage";
+import {
+  FaAward,
+  FaBullhorn,
+  FaDiagramProject,
+  FaHandshake,
+  FaInfinity,
+  FaLightbulb,
+  FaLocationDot,
+  FaPeopleGroup,
+} from "react-icons/fa6";
 
 const benefits = [
   {
     title: "Shared Impact",
-    description: "Join programs that improve education, health, and livelihoods.",
+    description: "Work with us on initiatives that aim to support education, healthcare, nutrition, and livelihoods.",
+    icon: <FaHandshake />,
   },
   {
-    title: "Brand Trust",
-    description: "Stand beside a foundation known for clear, community-led work.",
+    title: "Trust and Transparency",
+    description: "Build partnerships grounded in clear communication, responsible use of resources, and community-led work.",
+    icon: <FaAward />,
   },
   {
-    title: "Community Reach",
-    description: "Connect your organization with families we already serve.",
+    title: "Community Connection",
+    description: "Collaborate with local communities through respectful, needs-led engagement.",
+    icon: <FaLocationDot />,
   },
   {
-    title: "Long-term Change",
-    description: "Build partnerships that continue beyond a single campaign.",
+    title: "Long-term Collaboration",
+    description: "Develop partnerships designed to grow responsibly beyond a single campaign.",
+    icon: <FaInfinity />,
   },
 ];
 
 const paths = [
   {
-    title: "Program Partner",
-    description: "Support an ongoing program with funding, materials, or expertise.",
+    title: "Programme Partner",
+    description: "Support an ongoing programme through funding, materials, or expertise.",
+    icon: <FaDiagramProject />,
     corners: "rounded-bl-[30px] rounded-br-[100px] rounded-tl-[30px] rounded-tr-[30px]",
   },
   {
     title: "Community Partner",
-    description: "Work with local groups on events, outreach, and field visits.",
+    description: "Work with local groups on outreach, education, nutrition, or community support.",
+    icon: <FaPeopleGroup />,
     corners: "rounded-bl-[100px] rounded-br-[30px] rounded-tl-[30px] rounded-tr-[30px]",
   },
   {
-    title: "Skill Partner",
-    description: "Share professional skills through training, mentoring, or pro bono help.",
+    title: "Skills Partner",
+    description: "Share professional skills through training, mentoring, or pro-bono support.",
+    icon: <FaLightbulb />,
     corners: "rounded-bl-[30px] rounded-br-[30px] rounded-tl-[30px] rounded-tr-[100px]",
   },
   {
     title: "Campaign Partner",
-    description: "Collaborate on a focused drive for food, education, or wellness.",
+    description: "Collaborate on a focused initiative supporting food, education, health, or the environment.",
+    icon: <FaBullhorn />,
     corners: "rounded-bl-[30px] rounded-br-[30px] rounded-tl-[100px] rounded-tr-[30px]",
   },
 ];
@@ -45,36 +63,42 @@ const paths = [
 export function PartnerWithUsPage() {
   return (
     <InvolvementDetailPage
-      source="partner"
       heroTitle="Partner With Us"
-      heroSubtitle="Organizations, institutions, and local groups can work with Nalvalam Foundation to extend care, resources, and opportunity."
+      heroSubtitle="Organisations, institutions, and local groups can work with Navalam Foundation to support education, healthcare, nutrition, livelihoods, and community development."
       heroImage="/images/get-involved/grid-3.png"
       ctaLabel="Become a Partner"
       formId="partner-registration"
-      whyLead="Why"
-      whyHighlight="Partner"
-      whyRest="With Us"
+      whyLead="Why Partner"
+      whyHighlight="with Us"
       benefits={benefits}
       pathsTitle="Partnership"
       pathsRest="Paths"
-      pathsIntro="Choose the way your organization can stand with the communities we serve."
+      pathsIntro="Choose the way your organisation would like to work with us."
       paths={paths}
-      formTitle="Partnership Registration"
+      source="partner"
+      formTitle="Partnership Enquiry"
       fields={[
-        { label: "Organization Name", placeholder: "Enter your organization name" },
-        { label: "Contact Name", placeholder: "Enter the contact person's name" },
-        { label: "Email", placeholder: "Enter your email", type: "email" },
-        { label: "Phone", placeholder: "Enter your phone number", type: "tel" },
-        { label: "City", placeholder: "Enter your city" },
+        { label: "Organisation Name", placeholder: "Enter your organisation name", wide: true },
+        { label: "Contact Name", placeholder: "Enter the contact person’s name" },
+        { label: "Email Address", placeholder: "Enter your email", type: "email" },
+        { label: "Phone Number", placeholder: "Enter your phone number", type: "tel" },
+        { label: "City and State", placeholder: "e.g. Chennai, Tamil Nadu" },
+        {
+          label: "Partnership Interest",
+          type: "select",
+          placeholder: "Choose a partnership path",
+          options: ["Programme Partner", "Community Partner", "Skills Partner", "Campaign Partner", "Not sure yet"],
+        },
+        { label: "Proposed Contribution", placeholder: "Funding, materials, skills, venue…" },
+        { label: "Preferred Timeline", placeholder: "When you would like to begin", wide: true },
+        { label: "Message", placeholder: "Tell us about your organisation and idea", type: "textarea", wide: true, optional: true },
       ]}
-      splitFields={[
-        { label: "Partnership Interest", placeholder: "Program, skills, or campaign" },
-        { label: "Preferred Timeline", placeholder: "When you would like to begin" },
-      ]}
-      submitLabel="Submit Partnership"
-      actionLead="Our"
-      actionHighlight="Partners"
-      actionRest="In Action"
+      submitLabel="Start a Partnership Conversation"
+      closing={{
+        title: "Building Partnerships for Impact",
+        body: "We are developing partnerships with organisations, institutions, and local groups to support education, healthcare, nutrition, livelihoods, and community development.",
+        ctaLabel: "Partner With Us",
+      }}
     />
   );
 }

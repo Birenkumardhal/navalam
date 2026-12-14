@@ -1,9 +1,9 @@
 import { RefundPolicyPage } from "@/components/sections/legal/RefundPolicyPage";
 
 export const pageMeta = {
-  title: "Refund Policy | Nalvalam Foundation",
+  title: "Refund Policy | Navalam Foundation",
   description:
-    "Read how Nalvalam Foundation reviews donation refund requests, including duplicate charges and mistaken payments.",
+    "Read how Navalam Foundation reviews donation refund requests, including duplicate charges and mistaken payments.",
 };
 
 export default function RefundPolicyRoutePage() {

@@ -1,43 +1,34 @@
-import cookieParser from "cookie-parser";
+import path from "node:path";
 import express from "express";
+import cookieParser from "cookie-parser";
 import helmet from "helmet";
-import mongoose from "mongoose";
-import { LIMITS } from "./config/constants.js";
-import { connectDatabase } from "./config/database.js";
-import { env } from "./config/env.js";
-import { asyncHandler } from "./core/asyncHandler.js";
-import { apiNotFound, errorHandler } from "./middleware/errorHandler.js";
+import { connectDatabase } from "./config/db.js";
+import { ensureDatabase } from "./services/seed.js";
+import { api } from "./routes/api.js";
+import { webhook } from "./controllers/paymentController.js";
+import { asyncHandler } from "./utils/asyncHandler.js";
+import { errorHandler } from "./middleware/error.js";
 import { cors } from "./middleware/cors.js";
-import { requestLogger } from "./middleware/requestLogger.js";
-import { webhook } from "./modules/donations/payment.controller.js";
-import { buildApiRouter } from "./routes/index.js";
-import { seedDatabase } from "./seed/seed.js";
 
-export function createApp() {
-  const app = express();
-  if (env.trustProxy) app.set("trust proxy", 1);
+export const app = express();
+// Render, cPanel and most hosts sit behind one proxy; this keeps rate limits per visitor and secure cookies working.
+app.set("trust proxy", 1);
 
-  app.use("/api", cors);
-  app.use("/api", requestLogger);
-  app.use("/api", helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
+app.use("/api", cors);
+app.use("/api", helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
+app.post("/api/payments/webhook", express.raw({ type: "application/json" }), asyncHandler(webhook));
+app.use(cookieParser());
+app.use(express.json({ limit: "1mb" }));
+app.use("/api", api);
+// Files uploaded from the admin. Served here as well so they work when the site runs from `dist`.
+app.use("/uploads", express.static(path.resolve("public/uploads"), { maxAge: "7d", fallthrough: true }));
+app.use((req, res, next) => {
+  if (req.path.startsWith("/api")) {
+    if (!res.headersSent) res.status(404).json({ error: "Not found." });
+    return;
+  }
+  next();
+});
+app.use(errorHandler);
 
-  // Razorpay signs the exact bytes it sends, so this route has to see the body before JSON parsing.
-  app.post("/api/payments/webhook", express.raw({ type: "application/json" }), asyncHandler(webhook));
-
-  app.use(cookieParser());
-  app.use(express.json({ limit: LIMITS.BODY }));
-  app.use("/api", buildApiRouter());
-  app.use("/api", apiNotFound);
-  app.use(errorHandler);
-  return app;
-}
-
-/** Connects, makes sure indexes exist and the starter data is in place. */
-export async function bootstrap() {
-  await connectDatabase();
-  await Promise.all(Object.values(mongoose.models).map((model) => model.init()));
-  await seedDatabase();
-}
-
-export const app = createApp();
-export const ready = bootstrap();
+export const ready = connectDatabase().then(() => ensureDatabase());

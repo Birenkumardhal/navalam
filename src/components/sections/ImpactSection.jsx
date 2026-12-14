@@ -1,47 +1,13 @@
-import { useEffect, useState } from "react";
 import { AssetImage } from "@/components/ui/AssetImage";
+import { CountUp } from "@/components/ui/CountUp";
 import { useInView } from "@/hooks/useInView";
 
 const stats = [
-  { value: 25, suffix: "+", label: "Education for All Lives Compassion" },
-  { value: 25, suffix: "+", label: "Education for All Lives Compassion" },
-  { value: 25, suffix: "+", label: "Education for All Lives Compassion" },
-  { value: 25, suffix: "+", label: "Education for All Lives Compassion" },
+  { value: 500, suffix: "+", label: "Children Empowered" },
+  { value: 100, suffix: "+", label: "Families Supported" },
+  { value: 50, suffix: "+", label: "Community Initiatives" },
+  { value: 25, suffix: "+", label: "Dedicated Volunteers" },
 ];
-
-function CountUp({ value, suffix, start }) {
-  const [current, setCurrent] = useState(0);
-
-  useEffect(() => {
-    if (!start) return undefined;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setCurrent(value);
-      return undefined;
-    }
-
-    const duration = 1400;
-    const startTime = performance.now();
-    let frame = 0;
-
-    function tick(now) {
-      const progress = Math.min(1, (now - startTime) / duration);
-      const eased = 1 - (1 - progress) ** 3;
-      setCurrent(Math.round(value * eased));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    }
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [start, value]);
-
-  return (
-    <p className="font-[family-name:var(--font-poppins)] text-4xl font-semibold leading-none">
-      {current}
-      {suffix}
-    </p>
-  );
-}
 
 export function ImpactSection() {
   const [ref, inView] = useInView(0.35);
@@ -66,10 +32,12 @@ export function ImpactSection() {
             />
           </div>
         </div>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 ">
           {stats.map((stat, index) => (
-            <div key={index} className="text-white">
-              <CountUp value={stat.value} suffix={stat.suffix} start={inView} />
+            <div key={index} className="text-white text-center lg:text-start">
+              <p className="font-[family-name:var(--font-poppins)] text-4xl font-semibold leading-none">
+                <CountUp value={stat.value} suffix={stat.suffix} start={inView} />
+              </p>
               <p className="mt-3 text-sm leading-6 text-white/95">{stat.label}</p>
             </div>
           ))}

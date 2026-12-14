@@ -1,9 +1,9 @@
 import { SupplyingNutritionPage } from "@/components/sections/programs/SupplyingNutritionPage";
 
 export const pageMeta = {
-  title: "Supplying Nutrition | Nalvalam Foundation",
+  title: "Nutrition Support | Navalam Foundation",
   description:
-    "Support Nalvalam Foundation's nutrition program providing nourishing meals and food support for children and families.",
+    "Providing nutritious meals and food assistance to help children grow, learn, and stay healthy.",
 };
 
 export default function AboutSupplyingNutritionPage() {

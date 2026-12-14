@@ -1,9 +1,9 @@
 import { ChildWelfarePage } from "@/components/sections/programs/ChildWelfarePage";
 
 export const pageMeta = {
-  title: "Child Welfare & Care | Nalvalam Foundation",
+  title: "Child Welfare and Care | Navalam Foundation",
   description:
-    "Learn how Nalvalam Foundation supports child welfare through safety, care, learning, and everyday support for families.",
+    "Creating safe, caring environments where children can learn, grow, and feel supported.",
 };
 
 export default function AboutChildWelfarePage() {

@@ -1,7 +1,8 @@
-import Image from "@/components/next/Image";
-import Link from "@/components/next/Link";
+import Image from "@/components/ui/Image";
+import Link from "@/components/ui/Link";
 import { NewsletterSection } from "@/components/sections/NewsletterSection";
-import { AssetImage } from "@/components/ui/AssetImage";
+import { useLightbox } from "@/components/ui/Lightbox";
+// import { AssetImage } from "@/components/ui/AssetImage";
 
 const galleryCorners = [
   "rounded-tl-[100px]",
@@ -12,27 +13,28 @@ const galleryCorners = [
   "rounded-br-[100px]",
 ];
 
-function ObjectiveCard({ title, description }) {
+function ObjectiveCard({ title, description, icon, ctaHref }) {
   return (
-    <article className="flex h-[273px] w-full max-w-[289px] flex-col rounded-[36px] bg-white px-[30px] pb-[28px] pt-[28px]">
-      <div className="flex h-[77px] w-[77px] items-center justify-center rounded-[8px] border border-green bg-[rgba(128,178,48,0.04)] p-2">
-        <AssetImage
+    <article className="flex h-auto w-full mx-auto flex-col text-center lg:text-start rounded-[36px] bg-white px-[30px] pb-[28px] pt-[28px]">
+      <div className="flex h-[77px] w-[77px] items-center  mx-auto lg:mx-0 justify-center rounded-[8px] border border-green bg-[rgba(128,178,48,0.04)] p-2 text-3xl text-green">
+        {/* <AssetImage
           src="/images/education-support/objective-icon-composite.png"
           alt=""
           width={60}
           height={60}
           className="h-[45px] w-[45px] object-contain"
-        />
+        /> */}
+        {icon}
       </div>
       <h3 className="mt-[26px] font-[family-name:var(--font-poppins)] text-[20px] font-medium leading-[26px] text-[#514c4c]">
         {title}
       </h3>
-      <p className="mb-3 mt-2 max-w-[237px] font-[family-name:var(--font-poppins)] text-[14px] leading-[1.4] text-[rgba(130,130,130,0.7)]">
+      <p className="mb-3 mt-2 font-[family-name:var(--font-poppins)] text-[15px] leading-[1.5] text-[#6b6b6b]">
         {description}
       </p>
       <div className="mt-auto">
         <Link
-          href="/about/donate"
+          href={ctaHref}
           className="gradient-orange inline-flex h-11 items-center justify-center rounded-full px-6 font-[family-name:var(--font-lato)] text-sm text-white sm:h-11 sm:px-8 sm:text-base"
         >
           Donate Now
@@ -55,7 +57,12 @@ export function ProgramDetailPage({
   detailAlt,
   objectives,
   gallery,
+  detailSuffix = "",
+  ctaLabel = "Ways to Support",
+  ctaHref = "/donate",
+  objectivesTitle = "What We Do",
 }) {
+  const [openImage, lightbox] = useLightbox(gallery);
   return (
     <main className="overflow-x-hidden bg-[#fafafa]">
       <div
@@ -73,10 +80,10 @@ export function ProgramDetailPage({
               {subtitle}
             </p>
             <Link
-              href="/about/donate"
+              href={ctaHref}
               className="gradient-orange inline-flex h-11 items-center justify-center rounded-full px-6 font-[family-name:var(--font-lato)] text-sm text-white sm:px-8 sm:text-base"
             >
-              Donate Now
+              {ctaLabel}
             </Link>
           </div>
         </section>
@@ -89,7 +96,8 @@ export function ProgramDetailPage({
               {detailLead}
               <span className="absolute -bottom-2 left-0 h-[2px] w-full bg-green" />
             </span>{" "}
-            {detailRest} <span className="text-green">Details</span>
+            {detailRest}
+            {detailSuffix ? <> <span className="text-green">{detailSuffix}</span></> : null}
           </h2>
         </div>
 
@@ -116,13 +124,12 @@ export function ProgramDetailPage({
 
       <section className="bg-[#f6f6f6] py-16 lg:py-[66px]">
         <div className="mx-auto max-w-[1400px] px-[27px] lg:pl-[93px] lg:pr-[62px]">
-          <h2 className="font-[family-name:var(--font-poppins)] text-[29px] font-medium leading-[1.1] lg:text-[34px] lg:leading-[61px]">
-            <span className="text-green">Objectives</span>{" "}
-            <span className="font-light text-[#514c4c]">& What We Do</span>
+          <h2 className="font-[family-name:var(--font-poppins)] text-[29px] font-medium leading-[1.2] text-green lg:text-[34px] lg:leading-[48px]">
+            {objectivesTitle}
           </h2>
-          <div className="mt-[85px] grid gap-[21px] sm:grid-cols-2 xl:grid-cols-[repeat(4,289px)] xl:justify-start">
+          <div className="mt-12 grid gap-[21px] sm:grid-cols-2 xl:grid-cols-4 lg:mt-16">
             {objectives.map((objective) => (
-              <ObjectiveCard key={objective.title} title={objective.title} description={objective.description} />
+              <ObjectiveCard key={objective.title} title={objective.title} description={objective.description} icon={objective.icon} ctaHref={ctaHref} />
             ))}
           </div>
         </div>
@@ -137,20 +144,24 @@ export function ProgramDetailPage({
 
         <div className="mx-auto mt-12 grid max-w-[1301px] gap-5 sm:grid-cols-2 lg:mt-[47px] xl:grid-cols-3">
           {gallery.map((image, index) => (
-            <div
+            <button
+              type="button"
               key={image.src}
-              className={`relative aspect-[527/395] w-full overflow-hidden ${galleryCorners[index] ?? ""}`}
+              onClick={() => openImage(index)}
+              aria-label={`View larger: ${image.alt}`}
+              className={`group relative aspect-[527/300] w-full cursor-zoom-in overflow-hidden focus-visible:outline focus-visible:outline-4 focus-visible:outline-green ${galleryCorners[index] ?? ""}`}
             >
               <Image
                 src={image.src}
                 alt={image.alt}
                 fill
-                className="object-cover"
+                className="object-cover transition duration-300 group-hover:scale-105"
                 sizes="527px"
               />
-            </div>
+            </button>
           ))}
         </div>
+        {lightbox}
       </section>
 
       <NewsletterSection />

@@ -5,7 +5,7 @@ const sections = [
     title: "1. Using This Website",
     type: "paragraph",
     content:
-      "These Terms of Use apply when you browse, read, or submit information on the Nalvalam Foundation website. By continuing to use the site, you agree to these terms.",
+      "These Terms of Use apply when you browse, read, or submit information on the Navalam Foundation website. By continuing to use the site, you agree to these terms.",
   },
   {
     title: "2. Permitted Use",
@@ -41,7 +41,7 @@ const sections = [
     title: "6. Website Content",
     type: "paragraph",
     content:
-      "Text, photographs, and graphics on this website belong to Nalvalam Foundation unless another credit is shown. You may not reuse them for commercial purposes without permission.",
+      "Text, photographs, and graphics on this website belong to Navalam Foundation unless another credit is shown. You may not reuse them for commercial purposes without permission.",
   },
   {
     title: "7. Disclaimer",
@@ -59,7 +59,7 @@ const sections = [
     title: "9. Contact",
     type: "paragraph",
     content:
-      "Questions about these Terms of Use can be sent through the Contact Us page or to nalvalaminfo@ngo.com.",
+      "Questions about these Terms of Use can be sent through the Contact Us page or to the email address shown on that page.",
   },
 ];
 

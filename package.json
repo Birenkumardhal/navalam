@@ -2,22 +2,16 @@
   "name": "balaji-website",
   "version": "0.1.0",
   "private": true,
-  "description": "Nalvalam Foundation website with its admin panel and REST API.",
-  "author": "Bibhudatta Satapathy",
   "type": "module",
-  "engines": {
-    "node": ">=20"
-  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "start": "node server/start.js",
     "preview": "vite preview",
-    "lint": "eslint .",
-    "test": "node --test --test-concurrency=1 \"server/tests/*.test.js\"",
-    "seed": "node server/scripts/seed.js"
+    "lint": "eslint ."
   },
   "dependencies": {
+    "@prisma/client": "^6.19.3",
     "cookie-parser": "^1.4.7",
     "express": "^4.22.3",
     "express-rate-limit": "^8.7.1",
@@ -40,6 +34,7 @@
     "eslint-plugin-react-refresh": "^0.4.22",
     "globals": "^16.4.0",
     "mongodb-memory-server": "^11.3.0",
+    "prisma": "^6.19.3",
     "tailwindcss": "^4.1.14",
     "vite": "^7.1.9"
   }

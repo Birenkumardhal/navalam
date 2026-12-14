@@ -4,8 +4,8 @@ import { AboutValuesSection } from "@/components/sections/about/AboutValuesSecti
 import { AboutImpactPhilosophy } from "@/components/sections/about/AboutImpactPhilosophy";
 import { NewsletterSection } from "@/components/sections/NewsletterSection";
 export const pageMeta = {
-    title: "About Us | Nalvalam Foundation",
-    description: "Learn about Nalvalam Foundation's mission, vision, values, and impact philosophy in uplifting communities through compassion and action.",
+    title: "About Us | Navalam Foundation",
+    description: "Learn about Navalam Foundation's mission, vision, values, and impact philosophy in uplifting communities through compassion and action.",
 };
 export default function AboutPage() {
     return (<main className="overflow-x-hidden bg-white">

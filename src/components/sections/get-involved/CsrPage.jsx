@@ -1,43 +1,61 @@
 import { InvolvementDetailPage } from "@/components/sections/get-involved/InvolvementDetailPage";
+import {
+  FaBriefcase,
+  FaChartColumn,
+  FaFileLines,
+  FaGraduationCap,
+  FaHandsHolding,
+  FaHeartPulse,
+  FaTree,
+  FaUsers,
+} from "react-icons/fa6";
 
 const benefits = [
   {
-    title: "Measurable Impact",
-    description: "See how funds and volunteer hours reach a defined community need.",
+    title: "Purpose-led Collaboration",
+    description: "Align CSR support with defined education, healthcare, nutrition, environmental, and livelihood priorities.",
+    icon: <FaChartColumn />,
   },
   {
     title: "Employee Engagement",
-    description: "Give teams a practical way to take part in field and outreach work.",
+    description: "Offer employees meaningful opportunities to volunteer or share their skills where appropriate.",
+    icon: <FaUsers />,
   },
   {
-    title: "Transparent Reporting",
-    description: "Receive clear updates on activities, reach, and outcomes.",
+    title: "Clear Reporting",
+    description: "Receive updates on activities, use of resources, and outcomes, supported by available records.",
+    icon: <FaFileLines />,
   },
   {
-    title: "Community Goodwill",
-    description: "Support programs that communities already trust and use.",
+    title: "Community-led Approach",
+    description: "Support initiatives shaped with local communities and partners.",
+    icon: <FaHandsHolding />,
   },
 ];
 
 const paths = [
   {
-    title: "Education",
-    description: "Fund learning support, materials, and school outreach.",
+    title: "Education and Child Welfare",
+    description: "Support learning materials, child welfare, and access to education.",
+    icon: <FaGraduationCap />,
     corners: "rounded-bl-[30px] rounded-br-[100px] rounded-tl-[30px] rounded-tr-[30px]",
   },
   {
-    title: "Health",
-    description: "Back health camps, awareness, and preventive care.",
+    title: "Health and Nutrition",
+    description: "Support healthcare access, nutrition, and wellness awareness.",
+    icon: <FaHeartPulse />,
     corners: "rounded-bl-[100px] rounded-br-[30px] rounded-tl-[30px] rounded-tr-[30px]",
   },
   {
-    title: "Environment",
-    description: "Support planting, clean-up, and local conservation drives.",
+    title: "Environment and Sustainability",
+    description: "Support environmental action, water awareness, and community clean-ups.",
+    icon: <FaTree />,
     corners: "rounded-bl-[30px] rounded-br-[30px] rounded-tl-[30px] rounded-tr-[100px]",
   },
   {
-    title: "Livelihood",
-    description: "Help farmers and families build steadier sources of income.",
+    title: "Livelihoods and Community Development",
+    description: "Support farmers, women’s empowerment, and community development.",
+    icon: <FaBriefcase />,
     corners: "rounded-bl-[30px] rounded-br-[30px] rounded-tl-[100px] rounded-tr-[30px]",
   },
 ];
@@ -45,36 +63,48 @@ const paths = [
 export function CsrPage() {
   return (
     <InvolvementDetailPage
-      source="csr"
       heroTitle="Corporate Social Responsibility"
-      heroSubtitle="Companies can direct CSR support toward education, health, the environment, and livelihoods through Nalvalam Foundation."
+      heroSubtitle="Companies can explore CSR partnerships with Navalam Foundation to support education, healthcare, nutrition, environmental initiatives, and sustainable livelihoods."
       heroImage="/images/get-involved/grid-2.png"
       ctaLabel="Start a CSR Partnership"
       formId="csr-enquiry"
-      whyLead="Why"
-      whyHighlight="CSR"
-      whyRest="With Us"
+      whyLead="Why Choose Navalam Foundation"
+      whyHighlight="for CSR?"
       benefits={benefits}
       pathsTitle="CSR"
       pathsRest="Focus Areas"
-      pathsIntro="Choose a focus area that fits your company's responsibility goals."
+      pathsIntro="Choose the focus areas that fit your company’s CSR goals."
       paths={paths}
+      source="csr"
       formTitle="CSR Enquiry"
       fields={[
-        { label: "Company Name", placeholder: "Enter your company name" },
-        { label: "Contact Name", placeholder: "Enter the contact person's name" },
-        { label: "Email", placeholder: "Enter your email", type: "email" },
-        { label: "Phone", placeholder: "Enter your phone number", type: "tel" },
-        { label: "City", placeholder: "Enter your city" },
+        { label: "Organisation Name", placeholder: "Enter your company name", wide: true },
+        { label: "Contact Name", placeholder: "Enter the contact person’s name" },
+        { label: "Email Address", placeholder: "Enter your email", type: "email" },
+        { label: "Phone Number", placeholder: "Enter your phone number", type: "tel" },
+        { label: "City and State", placeholder: "e.g. Chennai, Tamil Nadu" },
+        {
+          label: "CSR Focus Area",
+          type: "checkboxes",
+          wide: true,
+          options: ["Education and Child Welfare", "Health and Nutrition", "Environment and Sustainability", "Livelihoods and Community Development"],
+        },
+        {
+          label: "Partnership Type",
+          type: "select",
+          placeholder: "Choose a partnership type",
+          options: ["Funding", "Employee volunteering", "In-kind support", "Expertise"],
+        },
+        { label: "Proposed Contribution or CSR Budget", placeholder: "e.g. ₹5,00,000 or describe support" },
+        { label: "Preferred Timeline", placeholder: "When you would like to begin", wide: true },
+        { label: "Message", placeholder: "Tell us about your CSR goals", type: "textarea", wide: true, optional: true },
       ]}
-      splitFields={[
-        { label: "CSR Focus", placeholder: "Education, health, or another area" },
-        { label: "Support Timeline", placeholder: "When you would like to begin" },
-      ]}
-      submitLabel="Submit Enquiry"
-      actionLead="Our"
-      actionHighlight="CSR"
-      actionRest="In Action"
+      submitLabel="Submit CSR Enquiry"
+      closing={{
+        title: "Building CSR Partnerships",
+        body: "We are developing responsible partnerships with companies to support education, healthcare, nutrition, environmental action, and community development.",
+        ctaLabel: "Start a CSR Partnership",
+      }}
     />
   );
 }

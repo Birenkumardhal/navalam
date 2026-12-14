@@ -1,7 +1,8 @@
 import { BankDetailsPage } from "@/components/sections/donation/BankDetailsPage";
 export const pageMeta = {
-    title: "Bank Details | Nalvalam Foundation",
-    description: "Transfer donations directly to Nalvalam Foundation via HDFC Bank. View account details and scan the QR code.",
+    title: "Bank Transfer Details | Navalam Foundation",
+    description:
+    "Verified bank transfer details for donating to Navalam Foundation, and how to request an acknowledgement.",
 };
 export default function AboutBankDetailsPage() {
     return <BankDetailsPage />;

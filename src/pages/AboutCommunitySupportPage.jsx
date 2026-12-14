@@ -1,9 +1,9 @@
 import { CommunitySupportPage } from "@/components/sections/programs/CommunitySupportPage";
 
 export const pageMeta = {
-  title: "Community Support Programs | Nalvalam Foundation",
+  title: "Community Support Programmes | Navalam Foundation",
   description:
-    "See how Nalvalam Foundation works with local communities on food, learning, health, and practical neighborhood support.",
+    "Connecting families facing difficult circumstances with practical support, local resources, and community-led solutions.",
 };
 
 export default function AboutCommunitySupportPage() {
